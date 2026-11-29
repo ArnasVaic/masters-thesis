@@ -1,4 +1,4 @@
-= Skaitinio modelio rezultatai
+= Sprendiklio rezultatų verifikavimas ir analizė
 
 #let reaction_const_unit = $$
 
