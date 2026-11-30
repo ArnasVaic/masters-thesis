@@ -2,7 +2,7 @@
 # Typical initial conditions of the largest size: for random squares and for Perlin noise, the
 # trials whose end time is closest to the first quartile, the median and the third quartile
 #
-# Uses the trials of random_squares_end_time.py (run with IC=random_rectangles and IC=perlin).
+# Uses the trials of ic_duration_distribution/end_time_trials.py (run with IC=random_rectangles and IC=perlin).
 # The arrangements are rebuilt from their seeds, so nothing is solved here.
 
 import matplotlib.pyplot as plt
@@ -24,12 +24,12 @@ ICS = {
 # Quantile (%) -> label in the figure
 QUANTILES = {25: "$Q_1$", 50: "Mediana", 75: "$Q_3$"}
 
-# Same setup as random_squares_end_time.py: n x n particles of 1 um, 20 cells each
+# Same setup as ic_duration_distribution/end_time_trials.py: n x n particles of 1 um, 20 cells each
 C1, C2 = 5.0, 3.0
 CELLS_PER_PARTICLE = 20
 PARTICLE_SIZE = 1.0
 
-DATA_DIR = repo_root() / "py" / "results" / "reaction_end_time_based_on_size" / "data"
+DATA_DIR = repo_root() / "py" / "results" / "ic_duration_distribution" / "data"
 
 
 def end_times(stem: str) -> dict[int, float]:
@@ -44,7 +44,7 @@ def c1_mask(ic: str, trial: int) -> np.ndarray:
         mesh_resolution=(CELLS_PER_PARTICLE * SIZE, CELLS_PER_PARTICLE * SIZE),
         physical_size=(PARTICLE_SIZE * SIZE, PARTICLE_SIZE * SIZE),
     )
-    # The same seed as the trial in random_squares_end_time.py
+    # The same seed as the trial in ic_duration_distribution/end_time_trials.py
     rng = np.random.default_rng([SIZE, trial])
     return particles.PARTICLE_ICS[ic].build(disc, SIZE, C1, C2, rng)[0] > 0
 

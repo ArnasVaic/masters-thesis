@@ -1,7 +1,7 @@
 # %%
 # Peaks of the n = 4 end time distribution, split by the mean particle distance
 #
-# Uses the trials of random_squares_end_time.py. For every particle the distance from its centre
+# Uses the trials of ic_duration_distribution/end_time_trials.py. For every particle the distance from its centre
 # to the nearest centre of a particle of the other material is taken, in particle widths, and
 # averaged over all particles. The n = 4 density is split into the most common averages, each
 # part scaled by its share of the trials so the parts add up to the full curve.
@@ -18,7 +18,7 @@ from yag_utils.paths import diagrams_dir, repo_root
 SIZE = 4
 GROUPS = 5
 RESULTS_PATH = (
-    repo_root() / "py" / "results" / "reaction_end_time_based_on_size" / "data" / "random_squares_end_time_k1.csv"
+    repo_root() / "py" / "results" / "ic_duration_distribution" / "data" / "random_squares_end_time_k1.csv"
 )
 SYMBOLS = {1.0: "1", 2**0.5: "√2", 2.0: "2", 5**0.5: "√5", 8**0.5: "2√2", 3.0: "3"}
 

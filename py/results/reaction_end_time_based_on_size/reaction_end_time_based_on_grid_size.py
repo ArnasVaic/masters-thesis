@@ -173,7 +173,6 @@ else:
     plt.show()
 
 # %%
-# Examples of the initial conditions, run this cell by hand (after the first one) to look at them.
 # Shows the reagent channels c1 (Al2O3) and c2 (Y2O3) exactly as the trials of the given size get them
 
 EXAMPLE_SIZE = 6

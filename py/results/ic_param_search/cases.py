@@ -8,7 +8,7 @@
 # are cut in half, and being periodic it gives the same result as the 1 um checkerboard of
 # yag_utils.optimization.
 #
-# The arrangements are rebuilt from the same seeds as in random_squares_end_time.py, only the
+# The arrangements are rebuilt from the same seeds as in ic_duration_distribution/end_time_trials.py, only the
 # concentrations are the physical ones (Al2O3 and by default 3/5 of it, dimensionless 1 and 0.6).
 #
 # IC_PARAM_SEARCH_RATIO sets the Y2O3 / Al2O3 molar ratio of the mixture, through the Y2O3
@@ -112,7 +112,7 @@ class Case(NamedTuple):
 
 def _seeded(ic: str, trial: int) -> Callable[[Discretization], SolutionState]:
     def build(disc: Discretization) -> SolutionState:
-        # The same seed as the trial in random_squares_end_time.py
+        # The same seed as the trial in ic_duration_distribution/end_time_trials.py
         rng = np.random.default_rng([SIZE, trial])
         return particles.PARTICLE_ICS[ic].build(disc, SIZE, C1, C2, rng)
 
