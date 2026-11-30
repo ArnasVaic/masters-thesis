@@ -130,17 +130,46 @@ Galime numanyti, kad toks išsidėstymas turės stiprų poveikį vidutinei reakc
   ],
 ) <split-squares-initial-condition>
 
-Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos trukmę nėra dėl to, kad ideali pradinė sąlyga jau yra geriausia, kurią galime sukonstruoti. Taip nutinka dėl prieš tai minėto trumpiausio atstumo tarp tolimiausių skirtingų medžiagų taškų -- difuzija yra vienintelė priemonė medžiagai judėti. Norint tuo įsitikinti, galime apskaičiuoti reakcijos trukmę daugybei skirtingų atsitiktinu būdu sudarytų pradinių sąlygų su skirtingais dydžaisi, tokiu būdu pamatytumėme kaip evoliucionuoja reakcijos trukmės pasiskirstymas priklausomai nuo erdvės dydžio $n$. Rezultatai pavaizduoti @random-squares-end-time-distribution
+Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos trukmę nėra dėl to, kad ideali pradinė sąlyga jau yra geriausia, kurią galime sukonstruoti. Taip nutinka dėl prieš tai minėto trumpiausio atstumo tarp tolimiausių skirtingų medžiagų taškų -- difuzija yra vienintelė priemonė medžiagai judėti. Norint tuo įsitikinti, galime apskaičiuoti reakcijos trukmę daugybei skirtingų atsitiktinu būdu sudarytų pradinių sąlygų su skirtingais dydžaisi, tokiu būdu pamatytumėme kaip evoliucionuoja reakcijos trukmės pasiskirstymas priklausomai nuo erdvės dydžio $n$.
 
-=== Reakcijos trukmės pasiskirstymas
+#pagebreak(weak: true)
+
+=== Reakcijos trukmės priklausomybė nuo erdvės dydžio
 
 #figure(
-  image("../assets/diagrams/random-squares-end-time-distribution.png", width: 85%),
-  caption: [ Atsitiktinai išsidėsčiusių idealių dalelių reakcijos trukmės pasiskirstymas skirtingiems dydžiams $n$, kiekvienam dydžiui sumodeliuota po 1000 atsitiktinių konfigūracijų. Viršuje -- branduoliniu tankio įverčiu (_angl. kernel density estimate, KDE_) gautos pasiskirstymo kreivės, apačioje -- kiekvienos konfigūracijos reakcijos trukmė (taškai). Juodos ir brūkšniuotos vertikalios linijos žymi medianas. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės rezoliucija $20n times 20n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 2 dot 10^(-3)s$ santykiu $r = 1.01$ iki ribos $Delta t_"max" = 0.2s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10% pradinės masės.],
-) <random-squares-end-time-distribution>
+  image("../assets/diagrams/random-squares-duration-points.png"),
+  caption: [Stačiakampinė diagrama pavaizduoti reakcijos trukmės priklausomybėms nuo modeliuojamos erdvės dydžio kai modeliuojamas atsitiktinis idealių dalelių išdėstymas. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Visiems bandymams naudoti fiziniai modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$.]
+) <random-squares-duration-points>
+
+@random-squares-duration-points matome, kad idealią pradinę sąlygą su kiekvienu erdvės dydžiu atsitiktinai sutikti darosi vis sunkiau, todėl matome, kad tarpkvartilinis intervalas slenkasi dešinėn. Tačiau galime pastebėti ir keletą įdomių reiškinių.
+
+Reakcijos trukmės mediana (vertikali linija arti stačiakampio centro) artėja prie nusistovėjusios reikšmės, tai rodo, kad didesnio erdvės dydžio pasirinkimas šiai pradinei sąlygai nesuteikia ypatingų savybių, dėl kurių reakcijos trukmė pradėtų reikšmingai keistis.
+
+Stačiakampinė diagrama taip atskleidžia sudėtingą priklausomybę tarp modeliuojamos erdvės dydžio ir tarpkvartilinio intervalo dydžio. Šiame pavyzdyje vaizduojame nedidelį skaičių skirtingų erdvės dydžių $n$, tačiau matome, kad nuo $n=4$ iki $n=8$ jis auga, tačiau vėliau pradeda trauktis. Tai byloja, kad kartu didėja ir įmanomų pradinės sąlygos kombinacijų skaičius, o labai prastos pradinės sąlygos pradeda darytis retos ir tarpvantilinis intervalas pradeda mažėti.
+
+Disrektūs taškai rodo, kad nors ir retai, tačiau nepalankūs egzemplioriai su ypač ilgomis reakcijos trukmėmis yra vis dar sutinkami. Kaip jau aptarėme, šie egzemploriai neturi didelės įtakos, nes rezultate tarpkvartiliniai intervalai traukiasi.
+
+#figure(
+  image("../assets/diagrams/random-squares-duration-histograms.png"),
+  caption: [ Reakcijos trukmės histograma skirtingiems erdvės dydžiams $n$ kai modeliuojamos atsitiktinai išsidėsčiusios idealios dalelės, intervalų skaičius $k=50$. Fiziniai modelio parametrai sutampa su @random-squares-duration-points ]
+) <random-squares-duration-histograms>
+
+@random-squares-duration-histograms matome tuos pačius duomenis skirtingame formate, histogramų vaizdavimas atskleidžia papildomų įdomių detalių. $n=4$ diagramoje matome gana chaotišką pasiskirstymą ir vangia mažėjančia struktūra. Didinant erdvės dydį ši problema nyksta, sekančios histogramos pasižymi plonėjančiomis uodegomis, net jei ir jų ilgis didėja. Didesnių erdvės dydžių ($n = 12; 16$) histogramos yra pakankamai raiškios ir primena gama skirstinius.
+
+#figure(
+  image("../assets/diagrams/random-squares-n4-kde.png"),
+  caption: [ Pasiskirstymo funkcijos aproksimacija gauta naudojant branduolinio tankio įvertinio metodą (_angl. kernel density estimate, KDE_). Įvertinys apskaičiuotas reakcijos trukmėms, kai #box($n=4$). Pavaizduoti keli galimi glodinimo parametrai -- $h=14$ (Gautas taikant pagal Skoto taisyklę) ]
+)
+
+Norint geriau suprasti, kas vyksta $n=$
+
+// #figure(
+//   image("../assets/diagrams/random-squares-end-time-distribution.png", width: 85%),
+//   caption: [ Atsitiktinai išsidėsčiusių idealių dalelių reakcijos trukmės pasiskirstymas skirtingiems dydžiams $n$, kiekvienam dydžiui sumodeliuota po 1000 atsitiktinių konfigūracijų. Viršuje -- branduoliniu tankio įverčiu (_angl. kernel density estimate, KDE_) gautos pasiskirstymo kreivės, apačioje -- kiekvienos konfigūracijos reakcijos trukmė (taškai). Juodos ir brūkšniuotos vertikalios linijos žymi medianas. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės rezoliucija $20n times 20n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 2 dot 10^(-3)s$ santykiu $r = 1.01$ iki ribos $Delta t_"max" = 0.2s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10% pradinės masės.],
+// ) <random-squares-end-time-distribution>
 
 
-Akivaizdu, kad idealią pradinę sąlygą su kiekvienu erdvės dydžiu atsitiktinai sutikti darosi vis sunkiau todėl @random-squares-end-time-distribution matome, kad kairioji pasiskirstymo uodega slenkasi dešinėn su kiekvienu dydžiu $n$. Tačiau galime pastebėti ir keletą įdomių reiškinių. $n=4$ atveju pasiskirstymas turi keletą viršūnių. Norint išsiaiškinti, kodėl taip nutinka galime iš arčiau patyrinėti šį pasiskirstymą. Kalneliai pasiskirstyme sufleruoja, kad pasiskirstymas turi iš tikro slepia kelis skirtingus rinkinius pradinių sąlygų su skirtingomis vidutinėmis reakcijos trukmėmis. Tikrojo požymio, kuris tai nulemia nežinome, tačiau žinome, kad atstumas tarp dalelių yra susijęs su reakcijos trukme, todėl galime pabandyti tai naudoti kaip heurisitiką. Specifiškai bandysime klasifikuoti pradinės sąlygas pagal vidutinį mažiausią atstumą iki skirtingos medžiagos dalelės. @n4-mean-distance-examples vaizduoja kaip skaičiuojamas toks vidurkis.
+$n=4$ atveju pasiskirstymas turi keletą viršūnių. Norint išsiaiškinti, kodėl taip nutinka galime iš arčiau patyrinėti šį pasiskirstymą. Kalneliai pasiskirstyme sufleruoja, kad pasiskirstymas turi iš tikro slepia kelis skirtingus rinkinius pradinių sąlygų su skirtingais pasiskirstymais. Tikrojo požymio, kuris tai nulemia nežinome, tačiau žinome, kad atstumas tarp dalelių yra susijęs su reakcijos trukme, todėl galime pabandyti tai naudoti kaip heurisitiką. Specifiškai bandysime klasifikuoti pradinės sąlygas pagal vidutinį mažiausią atstumą iki skirtingos medžiagos dalelės. @n4-mean-distance-examples vaizduoja kaip skaičiuojamas toks vidurkis.
 
 // Examples of the most common mean distances for n = 4, printed by n4_mean_distance.py (the trial
 // closest to each group median). Arrangement as in random-ic, and each particle farther than 1 from
@@ -210,13 +239,13 @@ Kiekvieną pradinę konfigūraciją galime priskirti prie grupės, kurios $overl
 #figure(
   image("../assets/diagrams/n4-end-time-by-mean-distance.png", width: 85%),
   caption: [
-    Reakcijos trukmės pasiskirstymas, kai $n = 4$ (@random-squares-end-time-distribution), išskaidytas pagal penkias dažniausias vidutinio atstumo $overline(d)$ reikšmes (@n4-mean-distance-examples). Skliaustuose nurodytas konfigūracijų skaičius, "kitos" apima likusias 25 reikšmes, o taškuotos linijos žymi pasiskirstymo viršūnes.
+    Reakcijos trukmės pasiskirstymas, kai $n = 4$ (???), išskaidytas pagal penkias dažniausias vidutinio atstumo $overline(d)$ reikšmes (@n4-mean-distance-examples). Skliaustuose nurodytas konfigūracijų skaičius, "kitos" apima likusias 25 reikšmes, o taškuotos linijos žymi pasiskirstymo viršūnes.
   ],
 ) <n4-end-time-by-mean-distance>
 
 @n4-end-time-by-mean-distance matome, kad prie pirmosios viršūnės (iš kairės) atsiradimo stipriai prisideda konfigūracijos, kurių $overline(d)=1$ ir $overline(d) approx 1.026$. Nėra tokio vienareikšmiškos grupių kombinacijos, kuri lemtų vidurinės viršunės atsiradimą, kaip nutinka pirmuoju atveju. Matome, kad daugiausiai prisideda grupės su $overline(d) approx 1.026, overline(d) approx 1.052$. Trečioji viršūnė atsiranda dėl daugelio grupių, panašią įtaką turi iš grupė, kurios $overline(d) approx 1.052$ ir likusios grupės, kurios nėra detalizuojamos. Taip pat arti šios trukmės yra grupių medianos turinčios mažiau narių ($overline(d) approx 1.088, overline(d) approx 1.114$).
 
-@random-squares-end-time-distribution taip pat matome, kad reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ šia savybe beveik nepasižymi (smulkūs artefaktai matomi dešinėse pasiskirstymų uodegose). Tai galėtų lemti faktas, kad pradinių sąlygų variantų skaičius auga eksponentiškai dalelių skaičius atžvilgiu $N = 2^(n ^ 2)$, o su juo ir grupių skaičius, kas reiškia, kad individualiai grupei iškreipti bendrą pasiskirstymą darosi vis sunkiau.
+??? taip pat matome, kad reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ šia savybe beveik nepasižymi (smulkūs artefaktai matomi dešinėse pasiskirstymų uodegose). Tai galėtų lemti faktas, kad pradinių sąlygų variantų skaičius auga eksponentiškai dalelių skaičius atžvilgiu $N = 2^(n ^ 2)$, o su juo ir grupių skaičius, kas reiškia, kad individualiai grupei iškreipti bendrą pasiskirstymą darosi vis sunkiau.
 
 #pagebreak(weak: true)
 
@@ -239,7 +268,6 @@ Kiekvieną pradinę konfigūraciją galime priskirti prie grupės, kurios $overl
     Įvairių elementų vizualizacija, kurie yra naudojami apskaičiuoti perlino triukšmo reikšmę taške $p=(x,y)$.
   ]
 ) <perlin-cell>
-
 
 Vizualizaciją (b) iš @perlin-construction yra sukurta kiekvienam taškui smulkesnėje gardelėje priskyrus triuškmo reikšmę. Triuško reikšmė konkrečiam taškui $p = (x, y)$ yra apskaičiuojama taip kaip pavaizduota @perlin-cell Randame keturis artimiausius kvadrato taškus gardelėje, pavyzdyje jie suindeksuoti $(0, 0), (0, 1), (1, 0), (1, 1)$. Apskaičiuosime poslinkio vektorius $bold(d)_"ij"$ -- kiekvieno iš kvadrato kampų poslinkį iki taško $p$. Žingsnyje (a), @perlin-construction pavaizduoti pseudoatsitiktiniai vektoriai yra pažymėti $bold(v)_"ij"$. Kiekviename gardelės kampe turime du vektorius $bold(v)$ ir $bold(d)$, kurių taškinė sandauga nulemia kampo reikšmę $bold(g)_"ij"$. Triukšmo reikšmė taške $p$ yra gaunama interpoliuojant tarp reikšmių $bold(g)_"ij"$ pirmiausiai $x$ ašimi, o po $y$ naudojant funkciją $S_2(x)$, kitaip žinomą kaip #raw("smootherstep") funkciją.
 
@@ -271,7 +299,7 @@ Galėtume sukonstruoti tokią pradinę sąlygą, kad skirtingų medžiagų molin
     [Reakcijos trukmės pasiskirstymai, kai naudojama perlino triukšmu grįsta pradinė sąlyga su skirtingo dydžio gardelėmis, $n$ žymi gardelės dydį. Vertikalios juodos ir brūkšniuotos linijos žymi reakcijos trukmės vidurkį. Kiekvienam dydžiui įgyvendinta 1000 bandymų.],
 ) <perlin-end-time-distribution>
 
-@perlin-end-time-distribution matome panašią vizualizaciją, kurią analizavome su atsitiktinio idealių dalelių išdėstymo pradine sąlyga. Pavyzdyje matome įdomu reiškinį -- @random-squares-end-time-distribution matėme, kad didinant dalelių skaičių reakcijos trukmės mediana. didėja vis mažesniais tempais artėdama prie nusistovėjusios reikšmės. Šiuo atveju matome priešingą veikimą, reikšmė taip pat nusistovi, tačiau reakcijos trukmė mažėja. 
+@perlin-end-time-distribution matome panašią vizualizaciją, kurią analizavome su atsitiktinio idealių dalelių išdėstymo pradine sąlyga. Pavyzdyje matome įdomu reiškinį -- ??? matėme, kad didinant dalelių skaičių reakcijos trukmės mediana. didėja vis mažesniais tempais artėdama prie nusistovėjusios reikšmės. Šiuo atveju matome priešingą veikimą, reikšmė taip pat nusistovi, tačiau reakcijos trukmė mažėja. 
 
 
-Taip pat galime pastebėti, kad didinant gardelę, standartinė pasiskirstymo deviacija mažėja. Taip galėtų nutikti dėl to, kad perlino triukšmu grįstoje pradinėje sąlygoje nepalankios reakcijai struktūros turi vis mažesnę galimybę formuotis. Kaip matome @perlin-construction triukšmo reikšmė taškuose, kurie stumpa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šitą pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten kur yra perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilės parametrą $t=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad puse visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas aplink 0, tai pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina kodėl
+Taip pat galime pastebėti, kad didinant gardelę, standartinė pasiskirstymo deviacija mažėja. Taip galėtų nutikti dėl to, kad perlino triukšmu grįstoje pradinėje sąlygoje nepalankios reakcijai struktūros turi vis mažesnę galimybę formuotis. Kaip matome @perlin-construction triukšmo reikšmė taškuose, kurie stumpa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šitą pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten kur yra perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilės parametrą $t=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad puse visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas aplink 0, tai pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina, kodėl nepalankios struktūros, kurias matėme @split-squares-initial-condition, negali susidaryti.

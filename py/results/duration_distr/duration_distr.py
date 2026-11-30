@@ -77,6 +77,31 @@ for size, durations in durations_grouped.items():
 
 plt.yticks(list(durations_grouped.keys()), [f'$n = {s}$' for s in durations_grouped.keys()])
 plt.xlim(right=POINTS_X_MAX)
-plt.xlabel('Reakcijos pabaigos laikas (s)')
+plt.xlabel('Reakcijos trukmė (s)')
 plt.savefig(diagrams_dir() / f'{FIG_NAME}-duration-points.png', dpi=300)
+plt.show()
+
+# %% KDE of the smallest size, automatic (Scott) width against a narrower one
+
+KDE_SIZE = 4
+# Narrow enough to keep the n = 4 random squares peaks, which survive resampling of the trials
+# at this width; narrower ones start to show single arrangements
+KDE_WIDTH = 4.6
+
+durations = durations_grouped[KDE_SIZE]
+xs = np.linspace(0, durations.max() * 1.1, 1000)
+auto = gaussian_kde(durations)
+# bw_method is a factor of the standard deviation, not a width in seconds
+narrow = gaussian_kde(durations, bw_method=KDE_WIDTH / durations.std(ddof=1))
+
+plt.figure(figsize=(6.2, 2.6), layout='constrained')
+plt.plot(xs, auto(xs), color='0.5', linestyle='--',
+         label=f'$h = {auto.factor * durations.std(ddof=1):.0f}$ s (Scott)')
+plt.plot(xs, narrow(xs), color='C0', label=f'$h = {KDE_WIDTH}$ s')
+
+plt.xlabel('Reakcijos trukmė (s)')
+plt.ylabel('Tankis')
+plt.ylim(bottom=0)
+plt.legend(frameon=False)
+plt.savefig(diagrams_dir() / f'{FIG_NAME}-n{KDE_SIZE}-kde.png', dpi=300)
 plt.show()
