@@ -104,3 +104,8 @@ Turime tris skirtingas pradinės sąlygos konstrukcijos metodus ir kainos funkci
     Pasirinkti reprezentatyvūs pradinių sąlygų egzemplioriai parametrų paieškai. Pirma eilutė -- atsitiktinai išdėstytos idealios dalelės, antra eilutė -- perlino triukšmu grįsta pradinė sąlyga. Plotų atspalvis žymi skirtingas medžiagas. Dalelių skaičius per ašį $n=16$, o $t$ žymi kiekvieno egzempliorio reakcijos trukmę.
   ],
 ) <end-time-quartile-examples>
+
+== Pirminiai parametrų paieškos rezultatai
+
+
+
