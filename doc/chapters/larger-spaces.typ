@@ -156,12 +156,16 @@ Disrektūs taškai rodo, kad nors ir retai, tačiau nepalankūs egzemplioriai su
 
 @random-squares-duration-histograms matome tuos pačius duomenis skirtingame formate, histogramų vaizdavimas atskleidžia papildomų įdomių detalių. $n=4$ diagramoje matome gana chaotišką pasiskirstymą ir vangia mažėjančia struktūra. Didinant erdvės dydį ši problema nyksta, sekančios histogramos pasižymi plonėjančiomis uodegomis, net jei ir jų ilgis didėja. Didesnių erdvės dydžių ($n = 12; 16$) histogramos yra pakankamai raiškios ir primena gama skirstinius.
 
+Naudodami histogramos vizualizavimo būdą atvejais galime prarasti svarbių detalių, taip yra todėl, kad stačiakampių išdėstymas stipriai priklauso nuo pasirinkto intervalų skaičiaus. Taip pat bandome pavaizduoti pasiskirstymo funkciją, glotnų objektą, su vizualizavimo būdu, kuris naudoja stačiakampius. Kai kuriais atvejais tai reikšmės neturi, pavyzdžiui vizualizuojant pasiskirstymus, kai $n=12$ arba 16, tačiau $n=4$ atveju prarandame daug svarbių detalių. Todėl šiuo atveju pasinaudosime alternatyviu vizualizavimo būdu.
+
 #figure(
   image("../assets/diagrams/random-squares-n4-kde.png"),
-  caption: [ Pasiskirstymo funkcijos aproksimacija gauta naudojant branduolinio tankio įvertinio metodą (_angl. kernel density estimate, KDE_). Įvertinys apskaičiuotas reakcijos trukmėms, kai #box($n=4$). Pavaizduoti keli galimi glodinimo parametrai -- $h=14$ (Gautas taikant pagal Skoto taisyklę) ]
-)
+  caption: [ Pasiskirstymo funkcijos aproksimacija gauta naudojant branduolinio tankio įvertinio metodą (_angl. kernel density estimate, KDE_). Įvertinys apskaičiuotas reakcijos trukmėms, kai #box($n=4$). Pavaizduoti keli galimi glodinimo parametrai -- $h=14$ s (Gautas taikant Skoto taisyklę) ]
+) <random-squares-n4-kde>
 
-Norint geriau suprasti, kas vyksta $n=$
+
+
+Norint geriau suprasti, kas vyksta $n=4$ atveju galime pasinaudoti branduolinio tankio įvertinio metodą, kuris leidžia iš duotų pavyzdžių suformuoti skirstinio aproksimaciją. Naudodami šį metodą turime pasirinkti glodinimo parametrą $h$, nuo kurio priklauso kokia detali bus skirstinio aproksimacija. $h$ galima pasirinkti remiantis Skoto taisykle, tačiau ji veikia ne taip gerai, kai tikrasis pasiskirstymas nėra normalus. @random-squares-n4-kde matome, kad naudojant mažesnį glotinimą #box($h = 4.6 "s"$) galime pamatyti daugiau detalių ir stuktūros slypinčių šiame pasiskirstyne.
 
 // #figure(
 //   image("../assets/diagrams/random-squares-end-time-distribution.png", width: 85%),
@@ -169,7 +173,7 @@ Norint geriau suprasti, kas vyksta $n=$
 // ) <random-squares-end-time-distribution>
 
 
-$n=4$ atveju pasiskirstymas turi keletą viršūnių. Norint išsiaiškinti, kodėl taip nutinka galime iš arčiau patyrinėti šį pasiskirstymą. Kalneliai pasiskirstyme sufleruoja, kad pasiskirstymas turi iš tikro slepia kelis skirtingus rinkinius pradinių sąlygų su skirtingais pasiskirstymais. Tikrojo požymio, kuris tai nulemia nežinome, tačiau žinome, kad atstumas tarp dalelių yra susijęs su reakcijos trukme, todėl galime pabandyti tai naudoti kaip heurisitiką. Specifiškai bandysime klasifikuoti pradinės sąlygas pagal vidutinį mažiausią atstumą iki skirtingos medžiagos dalelės. @n4-mean-distance-examples vaizduoja kaip skaičiuojamas toks vidurkis.
+@random-squares-n4-kde turi keletą viršūnių. Norint išsiaiškinti, kodėl taip nutinka galime iš arčiau patyrinėti šį pasiskirstymą. Kalneliai pasiskirstyme sufleruoja, kad pasiskirstymas turi iš tikro slepia kelis skirtingus rinkinius pradinių sąlygų su skirtingais pasiskirstymais. Tikrojo požymio, kuris tai nulemia nežinome, tačiau žinome, kad atstumas tarp dalelių yra susijęs su reakcijos trukme, todėl galime pabandyti tai naudoti kaip heurisitiką. Specifiškai bandysime grupuoti pradines sąlygas pagal vidutinį mažiausią atstumą iki skirtingos medžiagos dalelės. @n4-mean-distance-examples vaizduoja kaip skaičiuojamas toks vidurkis.
 
 // Examples of the most common mean distances for n = 4, printed by n4_mean_distance.py (the trial
 // closest to each group median). Arrangement as in random-ic, and each particle farther than 1 from
