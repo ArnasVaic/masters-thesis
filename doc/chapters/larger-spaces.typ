@@ -143,7 +143,9 @@ Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos tr
 
 @random-squares-duration-points matome, kad idealią pradinę sąlygą su kiekvienu erdvės dydžiu atsitiktinai sutikti darosi vis sunkiau, todėl matome, kad tarpkvartilinis intervalas slenkasi dešinėn. Tačiau galime pastebėti ir keletą įdomių reiškinių.
 
-Reakcijos trukmės mediana (vertikali linija arti stačiakampio centro) artėja prie nusistovėjusios reikšmės, tai rodo, kad didesnio erdvės dydžio pasirinkimas šiai pradinei sąlygai nesuteikia ypatingų savybių, dėl kurių reakcijos trukmė pradėtų reikšmingai keistis.
+Akivaizdu, kad atsitiktinumas turi stiprų poveikį reakcijos trukmei, net ir didžiausioje modeliuotoje pradinėje sąlygoje $n=16$, tarpkvantilinis intervalas siekia nuo 123 iki 218 sekundžių. Modeliavimo prasme, tai nėra ypatingai palanki savybė -- norėdami gauti statistiškai patikimų rezultatų turėtųme atlikti didelį kiekį bandymų.
+
+Tačiau iš kitos pusės, reakcijos trukmės mediana (vertikali linija arti stačiakampio centro) artėja prie nusistovėjusios reikšmės, tai rodo, kad didesnio erdvės dydžio pasirinkimas šiai pradinei sąlygai nesuteikia ypatingų savybių, dėl kurių reakcijos trukmės mediana pradėtų reikšmingai keistis, todėl norint sumažinti atsitiktinumo poveikį užtenktų pasirinkti pakankamai didelį $n$.
 
 Stačiakampinė diagrama taip atskleidžia sudėtingą priklausomybę tarp modeliuojamos erdvės dydžio ir tarpkvartilinio intervalo dydžio. Šiame pavyzdyje vaizduojame nedidelį skaičių skirtingų erdvės dydžių $n$, tačiau matome, kad nuo $n=4$ iki $n=8$ jis auga, tačiau vėliau pradeda trauktis. Tai byloja, kad kartu didėja ir įmanomų pradinės sąlygos kombinacijų skaičius, o labai prastos pradinės sąlygos pradeda darytis retos ir tarpvantilinis intervalas pradeda mažėti.
 
@@ -175,7 +177,7 @@ Norint geriau suprasti, kas vyksta $n=4$ atveju galime pasinaudoti branduolinio 
 
 @random-squares-n4-kde turi keletą viršūnių. Norint išsiaiškinti, kodėl taip nutinka galime iš arčiau patyrinėti šį pasiskirstymą. Kalneliai pasiskirstyme sufleruoja, kad pasiskirstymas turi iš tikro slepia kelis skirtingus rinkinius pradinių sąlygų su skirtingais pasiskirstymais. Tikrojo požymio, kuris tai nulemia nežinome, tačiau žinome, kad atstumas tarp dalelių yra susijęs su reakcijos trukme, todėl galime pabandyti tai naudoti kaip heurisitiką. Specifiškai bandysime grupuoti pradines sąlygas pagal vidutinį mažiausią atstumą iki skirtingos medžiagos dalelės. @n4-mean-distance-examples vaizduoja kaip skaičiuojamas toks vidurkis.
 
-// Examples of the most common mean distances for n = 4, printed by n4_mean_distance.py (the trial
+// Examples of the most common mean distances for n = 4, printed by py/results/duration_distr/n4_mean_distance.py (the trial
 // closest to each group median). Arrangement as in random-ic, and each particle farther than 1 from
 // the other material with an arrow to one of its nearest particles of the other material:
 // (i, j, nearest i, nearest j, distance), i counts columns from the left and j rows from the bottom
@@ -234,22 +236,27 @@ Norint geriau suprasti, kas vyksta $n=4$ atveju galime pasinaudoti branduolinio 
     ),
   ),
   caption: [
-    Dažniausių vidutinio atstumo $overline(d)$ reikšmių pavyzdžiai, kai $n = 4$. Kiekvienai dalelei imamas atstumas nuo jos centro iki artimiausios kitos medžiagos dalelės centro (dalelės pločiais), $overline(d)$ -- šių atstumų vidurkis per visas daleles. Rodyklės žymi daleles, kurios neturi bendros kraštinės su kitos medžiagos dalele, ir jų artimiausią kitos medžiagos dalelę. Žymėjimas $1 times sqrt(2)$ reiškia, kad viena dalelė yra $sqrt(2)$ atstumu, o visos kitos -- atstumu 1. Po kiekvienu pavyzdžiu nurodyta jo reakcijos trukmė $t$.
+    Dažniausių vidutinio atstumo $overline(d)$ reikšmių pavyzdžiai, kai $n = 4$. 
   ],
 ) <n4-mean-distance-examples>
 
-Kiekvieną pradinę konfigūraciją galime priskirti prie grupės, kurios $overline(d)$ reikšmės sutampa. Tokiu būdu galime pamatyti iš ko susideda pasiskirstymas su keliomis viršunėmis.
+#pagebreak(weak: true)
+
+@n4-mean-distance-examples apskaičiuojamas vidurkis kiekvienos dalelės atstumo nuo jos centro iki artimiausios kitos medžiagos dalelės centro (dalelės pločiais), $overline(d)$ -- šių atstumų vidurkis per visas daleles. Rodyklės žymi daleles, kurios neturi bendros kraštinės su kitos medžiagos dalele, ir jų artimiausią kitos medžiagos dalelę. Žymėjimas $1 times sqrt(2)$ reiškia, kad viena dalelė yra $sqrt(2)$ atstumu, o visos kitos -- atstumu 1. Po kiekvienu pavyzdžiu nurodyta jo reakcijos trukmė $t$.
+
+Naudodamiesi šia heuristika, kiekvieną pradinę konfigūraciją galime priskirti prie grupės, kurios $overline(d)$ reikšmės sutampa. Tokiu būdu galime suskaidyti @random-squares-n4-kde pasiskirstymą į kelis mažesnius.
 
 #figure(
   image("../assets/diagrams/n4-end-time-by-mean-distance.png", width: 85%),
   caption: [
-    Reakcijos trukmės pasiskirstymas, kai $n = 4$ (???), išskaidytas pagal penkias dažniausias vidutinio atstumo $overline(d)$ reikšmes (@n4-mean-distance-examples). Skliaustuose nurodytas konfigūracijų skaičius, "kitos" apima likusias 25 reikšmes, o taškuotos linijos žymi pasiskirstymo viršūnes.
+    Reakcijos trukmės pasiskirstymas, kai $n = 4$, išskaidytas pagal penkias dažniausias vidutinio atstumo $overline(d)$ reikšmes. Skliaustuose nurodytas konfigūracijų skaičius, "kitos" apima likusias 25 reikšmes, o taškuotos linijos žymi pasiskirstymo viršūnes.
   ],
 ) <n4-end-time-by-mean-distance>
 
-@n4-end-time-by-mean-distance matome, kad prie pirmosios viršūnės (iš kairės) atsiradimo stipriai prisideda konfigūracijos, kurių $overline(d)=1$ ir $overline(d) approx 1.026$. Nėra tokio vienareikšmiškos grupių kombinacijos, kuri lemtų vidurinės viršunės atsiradimą, kaip nutinka pirmuoju atveju. Matome, kad daugiausiai prisideda grupės su $overline(d) approx 1.026, overline(d) approx 1.052$. Trečioji viršūnė atsiranda dėl daugelio grupių, panašią įtaką turi iš grupė, kurios $overline(d) approx 1.052$ ir likusios grupės, kurios nėra detalizuojamos. Taip pat arti šios trukmės yra grupių medianos turinčios mažiau narių ($overline(d) approx 1.088, overline(d) approx 1.114$).
+@n4-end-time-by-mean-distance matome, kad prie pirmosios viršūnės (iš kairės) atsiradimo ypač prisideda konfigūracijos, kurių $overline(d)=1$ ir $overline(d) approx 1.026$. Antrosios viršunės atsiradimui stiprią įtaką daro grupės su $overline(d) approx 1.026, overline(d) approx 1.052$ (raudona ir žalia). Nėra tokios vienareikšmiškos grupių kombinacijos, kuri lemtų tolimesnių viršūnių atsiradimą, kaip nutinka pirmuoju atveju.
 
-??? taip pat matome, kad reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ šia savybe beveik nepasižymi (smulkūs artefaktai matomi dešinėse pasiskirstymų uodegose). Tai galėtų lemti faktas, kad pradinių sąlygų variantų skaičius auga eksponentiškai dalelių skaičius atžvilgiu $N = 2^(n ^ 2)$, o su juo ir grupių skaičius, kas reiškia, kad individualiai grupei iškreipti bendrą pasiskirstymą darosi vis sunkiau.
+
+Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@random-squares-duration-histograms) šia savybe beveik nepasižymi. Tai galėtų lemti faktas, kad pradinių sąlygų variantų skaičius auga eksponentiškai dalelių skaičius atžvilgiu $N = 2^(n ^ 2)$, o su juo ir grupių skaičius, kas reiškia, kad individualiai grupei iškreipti bendrą pasiskirstymą darosi vis sunkiau.
 
 #pagebreak(weak: true)
 
