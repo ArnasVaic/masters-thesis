@@ -290,7 +290,13 @@ $
   )
 $
 
-Ši funkcija ypatinga tuo, kad $S_2(0) = 0, S_2(1) = 1, S'_2(0) = 0, S'_2(1) = 0$.
+Ši funkcija turi naudingų savybių, dėl kurių yra naudojama:
+
+$
+S_2(0) = 0 quad S_2(1) = 1\ 
+S'_2(0) = S'_2(1) = 0\
+S''_2(0) = S''_2(1) = 0
+$
 
 #figure(
   image("../assets/diagrams/perlin-parameter-grid.png", width: 70%),
@@ -304,13 +310,32 @@ Galėtume sukonstruoti tokią pradinę sąlygą, kad skirtingų medžiagų molin
 
 === Reakcijos trukmės pasiskirstymas
 
+// #figure(
+//   image("../assets/diagrams/perlin-end-time-distribution.png", width: 85%),
+//   caption: 
+//     [Reakcijos trukmės pasiskirstymai, kai naudojama perlino triukšmu grįsta pradinė sąlyga su skirtingo dydžio gardelėmis, $n$ žymi gardelės dydį. Vertikalios juodos ir brūkšniuotos linijos žymi reakcijos trukmės vidurkį. Kiekvienam dydžiui įgyvendinta 1000 bandymų.],
+// ) <perlin-end-time-distribution>
+
 #figure(
-  image("../assets/diagrams/perlin-end-time-distribution.png", width: 85%),
-  caption: 
-    [Reakcijos trukmės pasiskirstymai, kai naudojama perlino triukšmu grįsta pradinė sąlyga su skirtingo dydžio gardelėmis, $n$ žymi gardelės dydį. Vertikalios juodos ir brūkšniuotos linijos žymi reakcijos trukmės vidurkį. Kiekvienam dydžiui įgyvendinta 1000 bandymų.],
-) <perlin-end-time-distribution>
+  image("../assets/diagrams/perlin-duration-points.png"),
+  caption: [Stačiakampinė diagrama vaizduojanti reakcijos trukmės priklausomybę nuo modeliuojamos erdvės dydžio kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Naudoti tokie patys modelio parametrai, kaip ir atsitiktinio idealių dalelių išsidėstymo atveju.]
+) <perlin-duration-boxplot>
 
-@perlin-end-time-distribution matome panašią vizualizaciją, kurią analizavome su atsitiktinio idealių dalelių išdėstymo pradine sąlyga. Pavyzdyje matome įdomu reiškinį -- ??? matėme, kad didinant dalelių skaičių reakcijos trukmės mediana. didėja vis mažesniais tempais artėdama prie nusistovėjusios reikšmės. Šiuo atveju matome priešingą veikimą, reikšmė taip pat nusistovi, tačiau reakcijos trukmė mažėja. 
+Vienas iš primųjų dalykų, kurie išsiskiria @perlin-duration-boxplot yra tarpkvantiliniai intervalai, kurie augant modeliuojamos erdvės dydžiui greitai traukiasi. Taip galėtų nutikti dėl to, kad perlino triukšmu grįstoje pradinėje sąlygoje nepalankios reakcijai struktūros turi vis mažesnę galimybę formuotis. 
 
+Kaip matome @perlin-construction triukšmo reikšmė taškuose, kurie stumpa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šitą pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten kur yra perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilės parametrą $t=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad puse visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas aplink 0, tai pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina, kodėl nepalankios struktūros, kurias matėme @split-squares-initial-condition, negali susidaryti.
 
-Taip pat galime pastebėti, kad didinant gardelę, standartinė pasiskirstymo deviacija mažėja. Taip galėtų nutikti dėl to, kad perlino triukšmu grįstoje pradinėje sąlygoje nepalankios reakcijai struktūros turi vis mažesnę galimybę formuotis. Kaip matome @perlin-construction triukšmo reikšmė taškuose, kurie stumpa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šitą pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten kur yra perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilės parametrą $t=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad puse visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas aplink 0, tai pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina, kodėl nepalankios struktūros, kurias matėme @split-squares-initial-condition, negali susidaryti.
+@perlin-duration-boxplot taip pat matome, kad reakcijos trukmės mediana mažėja, tačiau kaip ir kitos pradinės sąlygos atveju -- artėja prie nusistovėjusios reikšmės. Nėra akivaizdu, kodėl taip yra ir to šiame tyrime nenagrinėsime, tačiau reikėtų atkreipti dėmesį, kad ši problema leičia ir idealios pradinės sąlygą, kurios atveju reakcijos trukmė mažėja labai nežymiai. 
+
+Bendrai šie pastebėjimai veda prie išvados, kad eksperimentus su reakciją galime daryti nemodeliuojant tikroviško dydžio erdvių (kurios būtų daug didesnės) ir vis tiek gauti rezultatus, kurie yra pritaikomi tikroms reakcijoms.
+
+#figure(
+  image("../assets/diagrams/perlin-duration-histograms.png"),
+  caption: [
+    Reakcijos trukmės histograma skirtingiems erdvės dydžiams $n$ kai modeliuojama perlino triukšmu grįsta pradinė sąlyga, intervalų skaičius $k=50$. Naudoti tokie patys modelio parametrai, kaip ir atsitiktinio idealių dalelių išsidėstymo atveju.
+  ]
+) <perlin-distribution-histogram>
+
+@perlin-distribution-histogram tie patys duomenys pavaizduoti histogramos forma. Matome, kad didėjant $n$ pasiskirstymai darosi simetriškesni, $n=16$ atveju turime skirstinį panašų į nupjautinį normalųjį skirstinį (ne įprastą, nes egzistuoja teorinės trumpiausia ir ilgiausia reakcijos trukmės).
+
+Atvejis, kai $n=12$ atrodo kiek neįprastai dėl alternuojančių stulpelių, tačiau tai nėra unikali šio dydžio savybė, šiuo atveju galimos reakcijos trukmės yra išsidėsčiusios pakankamai siaurame laiko intervale, kuris geriau matomas @perlin-duration-boxplot. Naudojamas intervalų dydis yra $approx 1\/3 "s"$, o laiko žingsnio dydis reakcijos pabaigoje siekia $0.2 "s"$, po paskoje ir reakcijos trukmė yra fiksuojama $0.2 "s"$ tikslumu, dėl to susidaro kitiem dydžiams nebūdingi vizualiniai artefaktai.

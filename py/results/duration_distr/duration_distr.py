@@ -8,7 +8,7 @@ from scipy.stats import gaussian_kde
 from yag_utils.paths import diagrams_dir
 
 # random_squares, perlin
-IC_TYPE = 'random_squares'
+IC_TYPE = 'perlin'
 CSV_PATH = f'py/results/duration_distr/data/{IC_TYPE}_end_time_k1.csv'
 FIG_NAME = IC_TYPE.replace('_', '-')
 
