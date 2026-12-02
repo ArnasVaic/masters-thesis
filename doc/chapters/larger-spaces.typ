@@ -132,6 +132,15 @@ Galime numanyti, kad toks išsidėstymas turės stiprų poveikį vidutinei reakc
 
 Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos trukmę nėra dėl to, kad ideali pradinė sąlyga jau yra geriausia, kurią galime sukonstruoti. Taip nutinka dėl prieš tai minėto trumpiausio atstumo tarp tolimiausių skirtingų medžiagų taškų -- difuzija yra vienintelė priemonė medžiagai judėti. Norint tuo įsitikinti, galime apskaičiuoti reakcijos trukmę daugybei skirtingų atsitiktinu būdu sudarytų pradinių sąlygų su skirtingais dydžaisi, tokiu būdu pamatytumėme kaip evoliucionuoja reakcijos trukmės pasiskirstymas priklausomai nuo erdvės dydžio $n$.
 
+=== Pradinės sąlygos modeliavimo rezultatai
+
+#figure(
+  image("../assets/diagrams/checkerboard-reaction-frames.png"),
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+)
+
+#todo([write the discussion])
+
 #pagebreak(weak: true)
 
 === Reakcijos trukmės priklausomybė nuo erdvės dydžio
@@ -258,6 +267,15 @@ Naudodamiesi šia heuristika, kiekvieną pradinę konfigūraciją galime priskir
 
 Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@random-squares-duration-histograms) šia savybe beveik nepasižymi. Tai galėtų lemti faktas, kad pradinių sąlygų variantų skaičius auga eksponentiškai dalelių skaičius atžvilgiu $N = 2^(n ^ 2)$, o su juo ir grupių skaičius, kas reiškia, kad individualiai grupei iškreipti bendrą pasiskirstymą darosi vis sunkiau.
 
+=== Pradinės sąlygos modeliavimo rezultatai
+
+#figure(
+  image("../assets/diagrams/random-rectangles-reaction-frames.png"),
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+)
+
+#todo([write the discussion])
+
 #pagebreak(weak: true)
 
 == Perlino triukšmu grįsta pradinė sąlyga
@@ -339,3 +357,12 @@ Bendrai šie pastebėjimai veda prie išvados, kad eksperimentus su reakciją ga
 @perlin-distribution-histogram tie patys duomenys pavaizduoti histogramos forma. Matome, kad didėjant $n$ pasiskirstymai darosi simetriškesni, $n=16$ atveju turime skirstinį panašų į nupjautinį normalųjį skirstinį (ne įprastą, nes egzistuoja teorinės trumpiausia ir ilgiausia reakcijos trukmės).
 
 Atvejis, kai $n=12$ atrodo kiek neįprastai dėl alternuojančių stulpelių, tačiau tai nėra unikali šio dydžio savybė, šiuo atveju galimos reakcijos trukmės yra išsidėsčiusios pakankamai siaurame laiko intervale, kuris geriau matomas @perlin-duration-boxplot. Naudojamas intervalų dydis yra $approx 1\/3 "s"$, o laiko žingsnio dydis reakcijos pabaigoje siekia $0.2 "s"$, po paskoje ir reakcijos trukmė yra fiksuojama $0.2 "s"$ tikslumu, dėl to susidaro kitiem dydžiams nebūdingi vizualiniai artefaktai.
+
+=== Pradinės sąlygos modeliavimo rezultatai
+
+#figure(
+  image("../assets/diagrams/perlin-reaction-frames.png"),
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+)
+
+#todo([write the discussion])

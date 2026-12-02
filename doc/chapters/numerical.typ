@@ -89,4 +89,11 @@ $
   )
 $ <expanded-tridiagonal-eq>
 
-@expanded-tridiagonal-eq matome iš dalies išskleistas tridiagonalines sistemas, kurios turi formą $bold(A) X = bold(B)$ ir gali būti sprendžiamos naudojant matematines bibliotekas, pavyzdžiui, bibliotekos `LAPACK` metodu `dgttrs_`.
+@expanded-tridiagonal-eq matome iš dalies išskleistas tridiagonalines sistemas, kurios turi formą $bold(A) X = bold(B)$ ir gali būti sprendžiamos naudojant Tomo algoritmą.
+
+// == Sprendžiamų sistemų stabilumas
+
+// Tomo algoritmo įgyvendinimas naudojamas spręsti šias sistemas atlieka LU dekompoziciją be eilučių apkeitimo (_angl. pivoting_)
+
+// + awd
+// + awd
