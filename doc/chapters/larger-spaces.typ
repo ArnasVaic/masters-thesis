@@ -137,9 +137,9 @@ Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos tr
 #figure(
   image("../assets/diagrams/checkerboard-reaction-frames.png"),
   caption: [Kompiuterinio modelio rezultatas, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
-)
+) <ideal-reaction-frames>
 
-#todo([write the discussion])
+@ideal-reaction-frames vaizduoja reakcijos eigą modeliuojant šiame skyriuje aprašytą pradinę sąlygą. Pirmoje eilutėje matome produktus, kurie tik pradeda formuotis. Svarbu pastebėti, kad reakcijos mechaniką, kurią aptarėme @non-symmetry-example galima pastebėti ir šiame pavyzdyje. Trečioji medžiaga ir produktai formuojasi su simetrijos trūkumais, kuriais ketvirtoji medžiaga nepasižymi. Išlaikyti simetriją trečiajai medžiagai yra nesunku dėl ketvirtos medžiagos sintezės -- trečioji medžiaga formuojasi simetriškai $rho_1$ ir $rho_2$ sandūroje, tačiau toliau reaguoja tik su $rho_1$, ko pasekoje difuzijos pagalba kvadratų viduriai pradeda kauptis trečiaja medžiaga (būtent tų kvadratų viduriai, kur nėra $rho_1$). Nors $rho_4$ pradeda formuoti su idealia simetrija, laikui bėgant šią medžiagą ištinka toks pat likimas, kaip $rho_3$ dėl tų pačių priežasčių. $rho_5$ yra galutinis reakcijos produktas (YAG), nesimetriškas šios medžiagos formavimasis vyksta dėl tų pačių priežasčių, šis atvejis išskirtinis tuo, kad $rho_5$ toliau nereaguoja, dėl to su laiku vyksta tik difuzija, dėl ko matome skirtingą rezultatą ($t=33 "s"$).
 
 #pagebreak(weak: true)
 
