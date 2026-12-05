@@ -8,7 +8,7 @@ import yag_model as ym
 from yag_utils.paths import diagrams_dir
 import yag_utils.initial_conditions as ics
 import yag_utils.stoichiometry as stoich
-from yag_utils.channels import ALL, AL2O3, Y2O3, YAG, channel_indices
+from yag_utils.channels import ALL, AL2O3, Y2O3, YAG, channel_indices, labels
 
 
 def solve(stoichiometry, channels):
@@ -82,6 +82,7 @@ def plot_frames(rho, channels, frames, filename):
     """Grid of density fields: rows are time snapshots, columns are channels."""
     # Species number of each captured channel, for the column labels
     species = [i + 1 for i in channel_indices(channels)]
+    names = labels(channels)
     n_materials = len(species)
 
     # Per-channel color scale, shared across time snapshots
@@ -115,7 +116,7 @@ def plot_frames(rho, channels, frames, filename):
 
             # Material labels on top
             if row == 0:
-                ax.set_title(rf"$\rho_{{{species[col]}}}$", **label_style)
+                ax.set_title(rf"$\rho_{{{species[col]}}}$ ({names[col]})", **label_style)
 
             # Time labels on first column, from t_1 since the initial frame is not shown
             if col == 0:

@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yag_model as ym
 from yag_utils import particles
-from yag_utils.channels import ALL, channel_indices
+from yag_utils.channels import ALL, channel_indices, labels
 from yag_utils.paths import diagrams_dir
 
 SIZE = 8
@@ -101,6 +101,7 @@ def snapshot_frames(t: np.ndarray, fractions: list[float]) -> list[int]:
 def plot_frames(rho, t, channels, frames, filename):
     """Grid of density fields: rows are time snapshots, columns are channels."""
     species = [i + 1 for i in channel_indices(channels)]
+    names = labels(channels)
     n_materials = len(species)
 
     # Per-channel color scale, shared across time snapshots
@@ -128,7 +129,7 @@ def plot_frames(rho, t, channels, frames, filename):
             ax.set_yticks([])
 
             if row == 0:
-                ax.set_title(rf"$\rho_{{{species[col]}}}$", **label_style)
+                ax.set_title(rf"$\rho_{{{species[col]}}}$ ({names[col]})", **label_style)
 
             if col == 0:
                 ax.set_ylabel(

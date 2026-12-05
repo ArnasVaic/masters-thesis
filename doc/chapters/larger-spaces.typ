@@ -136,12 +136,17 @@ Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos tr
 
 #figure(
   image("../assets/diagrams/checkerboard-reaction-frames.png"),
-  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama ideali pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
 ) <ideal-reaction-frames>
 
-@ideal-reaction-frames vaizduoja reakcijos eigą modeliuojant šiame skyriuje aprašytą pradinę sąlygą. Pirmoje eilutėje matome produktus, kurie tik pradeda formuotis. Svarbu pastebėti, kad reakcijos mechaniką, kurią aptarėme @non-symmetry-example galima pastebėti ir šiame pavyzdyje. Trečioji medžiaga ir produktai formuojasi su simetrijos trūkumais, kuriais ketvirtoji medžiaga nepasižymi. Išlaikyti simetriją trečiajai medžiagai yra nesunku dėl ketvirtos medžiagos sintezės -- trečioji medžiaga formuojasi simetriškai $rho_1$ ir $rho_2$ sandūroje, tačiau toliau reaguoja tik su $rho_1$, ko pasekoje difuzijos pagalba kvadratų viduriai pradeda kauptis trečiaja medžiaga (būtent tų kvadratų viduriai, kur nėra $rho_1$). Nors $rho_4$ pradeda formuoti su idealia simetrija, laikui bėgant šią medžiagą ištinka toks pat likimas, kaip $rho_3$ dėl tų pačių priežasčių. $rho_5$ yra galutinis reakcijos produktas (YAG), nesimetriškas šios medžiagos formavimasis vyksta dėl tų pačių priežasčių, šis atvejis išskirtinis tuo, kad $rho_5$ toliau nereaguoja, dėl to su laiku vyksta tik difuzija, dėl ko matome skirtingą rezultatą ($t=33 "s"$).
+@ideal-reaction-frames pirmoje eilutėje matome produktus, kurie tik pradeda formuotis. Svarbu pastebėti, kad reakcijos mechaniką, kurią aptarėme @non-symmetry-example galima pastebėti ir šiame pavyzdyje. YAM ir YAG pradeda formuotis su tam tikrais trūkumais --
+struktūroje nėra tiesių vertikalių linijų einančių per visą modeliuojamą erdvė, kaip YAP atveju. Laikui bėgant šią savybę praranda ir YAP dėl priežasčių, kurias aptarsime toliau.
 
-#pagebreak(weak: true)
+Išlaikyti vertikalių ir horizontalių medžiagos juostų YAM sintezės atveju neišeina dėl YAP sintezės -- YAM formuojasi simetriškai $"Al"_2 "O"_3$ ir $"Y"_2 "O"_3$ sandūroje, tačiau toliau reaguoja tik su $"Al"_2 "O"_3$, ko pasekoje atsiranda struktūra, kuria matome $t=2" s"$. Laikui bėgant difuzijos pagalba YAM kvadratų viduriai pradeda pildytis -- būtent tų kvadratų viduriai, kur nėra $"Al"_2 "O"_3$. 
+
+YAG yra galutinis reakcijos produktas, nesimetriškas šios medžiagos formavimasis vyksta dėl tų pačių priežasčių, tačiau šis atvejis išskirtinis. YAG toliau nebereaguoja ir medžiagoje vyksta tik difuzija, dėl ko matome unikalų rezultatą ($t=33 "s"$).
+
+Taip pat galime pastebėti, kad reagentų medžiagų koncentracijos iš kvadratų virsta skrituliais, taip nutinka dėl kelių priežasčių. Medžiagų difuzijos koeficientai šiame modelyje yra izotropiniai, todėl medžiaga difunduoja vienodai visomis kryptimis, tai sudaro sąlygas formuotis skrituliams. Prisideda ir faktas, kad kvadratų kampuose reakcija ir difuzija vyksta greičiau, nei kvadratų kraštinėje.
 
 === Reakcijos trukmės priklausomybė nuo erdvės dydžio
 
@@ -168,6 +173,7 @@ Disrektūs taškai rodo, kad nors ir retai, tačiau nepalankūs egzemplioriai su
 @random-squares-duration-histograms matome tuos pačius duomenis skirtingame formate, histogramų vaizdavimas atskleidžia papildomų įdomių detalių. $n=4$ diagramoje matome gana chaotišką pasiskirstymą ir vangia mažėjančia struktūra. Didinant erdvės dydį ši problema nyksta, sekančios histogramos pasižymi plonėjančiomis uodegomis, net jei ir jų ilgis didėja. Didesnių erdvės dydžių ($n = 12; 16$) histogramos yra pakankamai raiškios ir primena gama skirstinius.
 
 Naudodami histogramos vizualizavimo būdą atvejais galime prarasti svarbių detalių, taip yra todėl, kad stačiakampių išdėstymas stipriai priklauso nuo pasirinkto intervalų skaičiaus. Taip pat bandome pavaizduoti pasiskirstymo funkciją, glotnų objektą, su vizualizavimo būdu, kuris naudoja stačiakampius. Kai kuriais atvejais tai reikšmės neturi, pavyzdžiui vizualizuojant pasiskirstymus, kai $n=12$ arba 16, tačiau $n=4$ atveju prarandame daug svarbių detalių. Todėl šiuo atveju pasinaudosime alternatyviu vizualizavimo būdu.
+
 
 #figure(
   image("../assets/diagrams/random-squares-n4-kde.png"),
@@ -271,10 +277,10 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
 
 #figure(
   image("../assets/diagrams/random-rectangles-reaction-frames.png"),
-  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
-)
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojamos atsitiktinai išsidėščiusios idealios dalelės Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+) <random-squares-reaction-frames>
 
-#todo([write the discussion])
+@random-squares-reaction-frames laiko momentu $t=0$ matome atsitiktinai išsidėsčiusias daleles, svarbu pastebėti, kad skirtingų medžiagų dalelės pradiniu laiko momentu nepersidengia. Laikui bėgant susidarančias struktūras analizuoti nėra taip lengva kaip @ideal-reaction-frames atveju, tačiau galime pastebėti panašių savybių -- YAG
 
 #pagebreak(weak: true)
 
