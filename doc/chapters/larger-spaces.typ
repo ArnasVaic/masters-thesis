@@ -371,6 +371,8 @@ Atvejis, kai $n=12$ atrodo kiek neįprastai dėl alternuojančių stulpelių, ta
 #figure(
   image("../assets/diagrams/perlin-reaction-frames.png"),
   caption: [Kompiuterinio modelio rezultatas, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
-)
+) <perlin-reaction-frames>
 
-#todo([write the discussion])
+Visos įžvalgos, kurias padarėme su @ideal-reaction-frames ir @random-squares-reaction-frames galioja ir @perlin-reaction-frames, vienintelis požymis, kuriuo išsiskiria šis pradinės sąlygos modelis yra sudėtingesne ir detalesne struktūra, kuri atsiranda dėl konstrukcijos metodo, tai lemia ir ženkliai sumažėjusią reakcijos trukmę. 
+
+// Svarbu paminėti, kad modelio tankio pasiskirstymas gali būti netikslus, todėl, kad neatsižvelgiame į dalį tikrų fizinių ir cheminių procesų, kurie vyksta reakcijos metu. Tačiau tai nereiškia, kad skirtingos pradinės sąlygos yra beprasmės -- jos turi kitų svarbių savybių, kurias jau aptarėme, pavyzdžiui pradinių sąlygų statistinės savybės.
