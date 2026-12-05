@@ -280,7 +280,9 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
   caption: [Kompiuterinio modelio rezultatas, kai modeliuojamos atsitiktinai išsidėščiusios idealios dalelės Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
 ) <random-squares-reaction-frames>
 
-@random-squares-reaction-frames laiko momentu $t=0$ matome atsitiktinai išsidėsčiusias daleles, svarbu pastebėti, kad skirtingų medžiagų dalelės pradiniu laiko momentu nepersidengia. Laikui bėgant susidarančias struktūras analizuoti nėra taip lengva kaip @ideal-reaction-frames atveju, tačiau galime pastebėti panašių savybių -- YAG
+@random-squares-reaction-frames laiko momentu $t=0$ matome atsitiktinai išsidėsčiusias daleles, svarbu pastebėti, kad skirtingų medžiagų dalelės pradiniu laiko momentu nepersidengia. Laikui bėgant susidarančias struktūras analizuoti nėra taip lengva kaip @ideal-reaction-frames atveju, tačiau galime pastebėti panašių savybių -- YAM pradeda formuotis kaip tik ten kur susiduria pradiniai reagentai, tai gerai matosi laiko momentai $t= 7" s"$. Dėl YAP sintezės, YAM nesugeba pasiekti $"Al"_2 "O"_3$ šaltinių gilumų, todėl difuzija vyksta tik į tas vietas, kur yra $"Y"_2 "O"_3$ ir rezutlate YAM struktūra tampa labai panaši į $"Y"_2 "O"_3$, tai matosi laiko momentu $t = 27" s"$. YAP medžiagos sintezės eiga labai panaši, todėl rezultatas galutiniu laiko momentu $t=137" s"$ irgi panašus į YAM. YAG išsiskiria tuo, kad nebereaguoja, todėl reakcijos metu susidariusios juostos simetriškai difunduoja ir į abi juostos puses.
+
+
 
 #pagebreak(weak: true)
 
