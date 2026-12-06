@@ -7,6 +7,9 @@
 
     // Req. R15
     first-line-indent: (amount: 1.5em, all: true),
+
+    // Req. R??
+    justify: true
   )
 
   // Req. R4 (omit increased spacing from code snippets)
