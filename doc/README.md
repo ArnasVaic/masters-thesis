@@ -33,6 +33,7 @@ Configuration is usualy stored inside `config` folder, but some structural requi
 | R15    | Paragraph indentation on the first line                    | [Written assignment reqs][2]. No explicit requirement. Inferred from examples. | ?            | Done       | `config/headings.typ`                                                   |
 | R16    | Spacing between heading number and title                   | [Written assignment reqs][2]. No explicit requirement. Inferred from examples. | ?            | Done       | `config/headings.typ`                                                   |
 | R17    | Equation numbering                                         | [Written assignment reqs][2]. No explicit requirement. Inferred from examples. | ?            | Done       | `config/equations.typ`                                                  |
+| R18    | Body text justified (aligned to both margins)              | [Written assignment reqs][2]. No explicit requirement. Inferred from examples (whole document is justified, e.g. Section 1.1.1); Section 2 recommends the department LaTeX template. Flagged in MTDP review ("Esminiai darbo trūkumai", 6th par.). | ?            | Done    | `config/par.typ`                                                        |
 
 [1]: <https://mif.vu.lt/lt3/dokumentai/dokumentai/KOMP/Reglamentuojantys/Reikalavimai_Magistriniams_Darbams.pdf> "Requirements for final theses"
 [2]: <https://mif.vu.lt/lt3/dokumentai/dokumentai/KOMP/Reglamentuojantys/Metodine_medziaga.pdf> "Requirements and recommendations for written assignments"
