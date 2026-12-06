@@ -74,7 +74,7 @@
 
 #pagebreak(weak: true)
 
-#include "backmatter/future_plans.typ"
+#include "backmatter/guidelines.typ"
 
 #pagebreak(weak: true)
 

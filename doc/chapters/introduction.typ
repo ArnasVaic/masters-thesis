@@ -6,7 +6,7 @@ YAG kristalai turi daugybę taikymų, todėl šios medžiagos sintezės būdai y
 
 Atlikti šią reakciją laboratorijoje reikia daug laiko ir energijos, tačiau kompiuterinis šios reakcijos modelis gali padėti greitai ir pigiai nustatyti optimalų reakcijos vykdymo laiką, temperatūrą ir pamatyti mikroskopinius procesus, kurių tiesiogiai matyti negalime dėl fizinių sąlygų, reikalingų reakcijai vykdyti.
 
-Šios reakcijos modelį sudaro fizikiniai parametrai, nusakantys medžiagų difuzijos bei reagavimo greičius. Šių parametrų pasirinkimas lemia modelio rezultatų atitikimą su eksperimento rezultatais. Šiam tikslui pasiekti bus naudojami eksperimentiniu būdu gauti reakcijos duomenys, kuriuos paruoš Vilniaus universiteto Chemijos fakulteto mokslininkai.
+Šios reakcijos modelį sudaro fizikiniai parametrai, nusakantys medžiagų difuzijos bei reagavimo greičius. Šių parametrų pasirinkimas lemia modelio rezultatų atitikimą su eksperimento rezultatais. Šiam tikslui pasiekti bus naudojami eksperimentiniu būdu gauti reakcijos duomenys, kuriuos paruošė Vilniaus universiteto Chemijos fakulteto mokslininkai.
 
 Šio *darbo tikslas* -- sudaryti dviejų dimensijų kompiuterinį kietafazės YAG sintezės reakcijos modelį ir nustatyti jo fizinius parametrus naudojantis eksperimentiniais duomenimis.
 
@@ -20,6 +20,8 @@ Atlikti šią reakciją laboratorijoje reikia daug laiko ir energijos, tačiau k
 
 - Užtikrinti, kad įgyvendintas skaitinis YAG sintezės modelis tenkina masės tvermės dėsnį
 
-- Pasiūlyti tris padidintų pradinių sąlygų konstrukcijas
+- Pasiūlyti padidintų pradinių sąlygų konstrukcijas
 
 - Naudojantis VU MIF HPC infrastruktūra ir sukurta programine įranga, identifikuoti modelio parametrų rinkinius skirtingoms pradinėms sąlygoms, užtikrinantį gerą modelio rezultatų atitiktį eksperimentiniams duomenims praktiniam taikymui priimtinos paklaidos ribose.
+
+Numatyta darbo struktūra: literatūros apžvalga susijusi su YAG sintezės modeliavimu, išplėsto matematinio YAG sintezės modelo konstravimas, kompiuterinio modelio dizainas ir architektūra, paprastų sprendiklio rezultatų verifikavimas ir analizė, didesnių pradinių sąlygų konstravimo metodai ir susijusių rezultatų analizė ir galiausiai parametrų paieška naudojant MIF HPC ir gautų rezultatų analizė.
