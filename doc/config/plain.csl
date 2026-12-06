@@ -135,7 +135,7 @@
       </group>
       <choose>
         <if type="article-journal" match="any">
-          <group delimiter=", " suffix=".">
+          <group delimiter=", " suffix=". ">
             <text macro="container-title"/>
             <text macro="vol-page"/>
             <text macro="year"/>
@@ -167,6 +167,15 @@
         </else>
       </choose>
       <text variable="note"/>
+      <!-- Not in BibTeX plain.bst: MIF requires DOIs as hyperlinks, URL as fallback -->
+      <choose>
+        <if variable="DOI">
+          <text variable="DOI" prefix="DOI: " suffix="."/>
+        </if>
+        <else-if variable="URL">
+          <text variable="URL" suffix="."/>
+        </else-if>
+      </choose>
     </layout>
   </bibliography>
 </style>
