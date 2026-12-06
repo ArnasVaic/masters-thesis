@@ -17,6 +17,15 @@
     if lang == "lt" {
       let el = it.element
 
+      // Headings: "2 skyriuje" instead of the default "Skyriuje 2."
+      if el != none and el.func() == heading and el.numbering != none {
+        let supplement = it.supplement
+        if type(supplement) == function { supplement = supplement(el) }
+        if supplement == auto { supplement = el.supplement }
+        let number = counter(heading).at(el.location()).map(str).join(".")
+        return link(el.location(), [#number #supplement])
+      }
+
       if el == none or el.func() != figure { return it }
       let capt = it.element.caption
 
