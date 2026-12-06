@@ -1,6 +1,6 @@
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 
-= Sprendiklio architektūra
+= Sprendiklio architektūra <solver-architecture>
 
 == Motyvacija
 

@@ -1,4 +1,4 @@
-= Skaitinis modelis
+= Skaitinis modelis <numerical-solve>
 
 Sudarytą matematinį modelį spręsime naudodami ADI schemą. Naudodamiesi šiuo metodu padalinsime sprendinio paieškos kitame laiko žingsnyje problemą į dvi dalis. Vietoje to, kad spręstume lygtį tiesiogiai ieškodami sprendinio reikšmės sekančiu laiko momentu $bold(c)^(n+1)$, pirmiausia ra  sime tarpinį sprendinį $bold(c)^*$. 
 

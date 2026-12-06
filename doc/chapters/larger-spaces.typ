@@ -1,7 +1,7 @@
 #import "@preview/cetz:0.5.1": canvas, draw
 #import "../config/todo.typ": todo, todo-inline
 
-= Didesnių erdvių modeliavimas
+= Didesnių erdvių modeliavimas <larger-spaces>
 
 Vienas iš šio tyrimo uždavinių yra surasti fizinių modelio parametrų reikšmes. Iki šiol pristatyti rezultatai buvo gauti modeliuojant mažą erdvės sritį, kuri kaip jau minėta yra stipriai idealizuota ir gali lemti, kad rasti parametrai nebus tokie tikslūs kokie galėtų būti. Dėl to apsvarstysime ir kitokias, didesnes pradines sąlygas. 
 

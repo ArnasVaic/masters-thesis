@@ -1,6 +1,6 @@
 #import "../config/todo.typ": todo, todo-inline
 
-= Modelio parametrų paieška
+= Modelio parametrų paieška <parameter-search>
 
 == Eksperimentiniai duomenys
 

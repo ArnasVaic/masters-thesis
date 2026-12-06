@@ -1,4 +1,4 @@
-= Literatūros apžvalga
+= Literatūros apžvalga <literature>
 
 == Fizinis procesas
 
