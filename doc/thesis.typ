@@ -11,7 +11,7 @@
 // Req. R6
 
 #title_page(
-  "Kompiuterinio modeliavimo pirmo kurso mokslo tiriamojo darbo projektas",
+  "Kompiuterinio modeliavimo antro kurso magistro baigiamasis darbas",
   [
     Kietafazės YAG sintezės reakcijos parametrų nustatymas kompiuteriniais modeliais \
     #text(size: 10pt)[Determination of reaction parameters for solid-phase YAG synthesis using computer models]
