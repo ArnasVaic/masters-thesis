@@ -122,19 +122,24 @@ Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasCom
   grid(
     columns: 5,
     gutter: 20pt,
-    image("../assets/diagrams/mixture-rough.svg"),
-    v(60pt)
+    image("../assets/diagrams/mixture-rough.svg", width: 100pt),
+    v(40pt)
       + canvas({
         draw.line((0, 0), (1, 0), mark: (end: ">>"), stroke: 1pt)
       }),
     canvas({
+      draw.scale(0.8)
       mixture-pefect()
     }),
-    v(60pt)
+    v(40pt)
       + canvas({
         draw.line((0, 0), (1, 0), mark: (end: ">>"), stroke: 1pt)
       }),
     canvas({
+
+     
+      draw.scale(0.8)
+
       let color = rgb("dededeff")
 
       draw.rect((0, 0), (2, 2), stroke: 1pt)
@@ -147,8 +152,8 @@ Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasCom
       draw.content((1, 3), $c^0_2$)
       draw.content((3, 1), $c^0_2$)
 
-      draw.content((2, -0.5), $1 mu m$)
-      draw.content((-0.5, 2), $1 mu m$)
+      draw.content((2, -0.6), $1 mu m$)
+      draw.content((-0.7, 2), $1 mu m$)
     }),
   ),
   caption: [Kairėje -- oksidų mišinio iliustracija, dalelės pasiskirsčiusios vienodai ir tolygiai. Centre -- idealiuotas mišinio modelis, dalelės yra kvadrato formos ir vienodo dydžio. Dešinėje -- idealizuoto modelio dalis $Omega$ iš vidurinės iliustracijos, kurią modeliuojame. Tamsesnis plotas žymi aliuminio oksido daleles, o šviesesnis -- itrio oksido daleles. Pradinių reagentų molinę koncentraciją pradiniu laiko momentu atitinkamai žymėsime $c^0_1$ (#al-ox) ir $c^0_2$ (#it-ox)],
