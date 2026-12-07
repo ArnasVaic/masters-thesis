@@ -64,7 +64,7 @@
 
       // Task 1 in detail
       node((0.5, 2), [*Užduotis 1* \ #small[32 CPU, 32 gijos]], name: <job1-title>, stroke: none, fill: none, inset: 0pt),
-      node((0, 2.75), [*Optuna studija* \ #small[TPE, 1500 bandymų]], name: <study>, fill: white),
+      node((0, 2.75), [*Optuna tyrimas* \ #small[TPE, 1500 bandymų]], name: <study>, fill: white),
       node((1, 2.75), [*Optuna žurnalas*], name: <journal>, fill: white),
       node((0, 3.95), [$w_1, ..., w_32$], name: <workers>, fill: white, shape: stack()),
       edge(<study>, <journal>, "->"),
