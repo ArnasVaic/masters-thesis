@@ -12,20 +12,14 @@
 
 #figure(
   table(
-    columns: 7,
-    [Temperatūra],
-    [Praėjęs laikas],
-    [#al-ox masės dalis (%), $p_1$],
-    [#it-ox masės dalis (%), $p_2$],
-    [(YAM) masės  dalis (%), $p_3$],
-    [(YAP), masės dalis (%), $p_4$],
-    [(YAG) masės dalis (%), $p_5$],
-
-    [1300 $degree$C], [24 val.], [29.26], [18.27], [15.10], [30.76], [6.61],
-
-    [1400 $degree$C], [6 val.], [29.48], [19.32], [14.84], [24.30], [12.05],
-
-    [1600 $degree$C], [19 val.], [29.21], [19.37], [15.08], [24.06], [12.27],
+    columns: 4,
+    [Temperatūra], [1300 $degree$C], [1400 $degree$C], [1600 $degree$C],
+    [Praėjęs laikas], [24 val.], [6 val.], [19 val.],
+    [#al-ox masės dalis (%), $p_1$], [29.26], [29.48], [29.21],
+    [#it-ox masės dalis (%), $p_2$], [18.27], [19.32], [19.37],
+    [(YAM) masės  dalis (%), $p_3$], [15.10], [14.84], [15.08],
+    [(YAP), masės dalis (%), $p_4$], [30.76], [24.30], [24.06],
+    [(YAG) masės dalis (%), $p_5$], [6.61], [12.05], [12.27],
   ),
   caption: [
     Eksperimentiniai duomenys, kuriuos paruošė Vilniaus Universiteto Chemijos ir Geomokslų fakulteto mokslininkai atlikdami YAG sintezės reakciją laboratorijoje. Lentelėje pateiktos skirtingų medžiagų procentinės masės dalys $p_i$ praėjus tam tikram laikui nuo reakcijos pradžios, kai reakcija vykdoma prie įvairių temperatūrų.
@@ -36,7 +30,7 @@
 
 $
   cal(L)(bold(p), hat(bold(p))) = sum_(i=1)^5 (p_i-hat(p)_i)^2
-$
+$ <cost-function>
 
 Čia $hat(bold(p))$ yra modelio prognozuojamos medžiagų masės dalys. Šiam tikslui pasiekti pasinaudosime VU MIF HPC infrastruktūra, kurios pagalba galėsime leisti daugelį skaičiavimo eksperimentų paraleliai, tokiu būdu sutrumpinant laiką, kurio reikia norint optimizuoti modelio parametrus. Modelių optimizavimui naudosime Optuna @akiba2019optuna -- tai atviro kodo hiperparametrų optimizavimo karkasas skirtas Python kalbai.
 
@@ -105,7 +99,24 @@ Turime tris skirtingas pradinės sąlygos konstrukcijos metodus ir kainos funkci
   ],
 ) <end-time-quartile-examples>
 
-== Pirminiai parametrų paieškos rezultatai
+== Darbas su VU MIF HPC
 
+#include "../assets/diagrams/parameter-search/hpc-setup.typ"
 
+// #todo[
+//   Key details for the text about the HPC setup (@hpc-setup):
+//   - One SLURM job array of 7 tasks (`script/fit_ic_params_hpc.sh`, `--array=0-6`), one task per initial condition: the ideal one and the Q1, median and Q3 instances of random squares and Perlin noise.
+//   - Each task: 1 node, 32 CPUs, 4 h limit. One Python process runs one Optuna study with 32 threads; the solver is single threaded and releases Python's GIL, so the 32 solves run in parallel.
+//   - Each thread runs trials one after another, about 47 each, until the study holds 1500 finished trials (completed + failed).
+//   - Sampler: TPE (multivariate) with constant liar, so parallel threads do not propose the same point. The first trial is the earlier fit on the 1 #sym.times 1 $mu$m checkerboard.
+//   - Every study has its own journal (`optuna-journal.log`); threads instead of processes so only one process writes it (file locks are slow on Lustre). A timed out task resumes from the journal when resubmitted.
+//   - One trial: 8 parameters (log-uniform $D_1, ..., D_5$, $k_1, k_2, k_3$) #sym.arrow solve for 6 h of simulated time ($Delta t = 1$ s) on 16 #sym.times 16 particles (20 cells per particle) #sym.arrow mass fractions $hat(bold(p))$ #sym.arrow loss against @experimental-data. Trials with blow-ups or negative concentrations fail.
+//   - Temperature is not a model input: the fitted $D_i, k_j$ are the values at 1400 #sym.degree\C only because they are fitted to the 1400 #sym.degree\C experiment.
+//   - Cost: about 45 s per solve, about 40 min per case.
+// ]
 
+Prieš atlikdami parametrų paiešką naudojamt HPC, pasiruošiame 7 pradines sąlygas -- vieną idealios pradinės sąlygos egzempliorių (užtenka vieno todėl, kad jis visad toks pat) ir du rinkinius nedeterministiškoms pradinėms sąlygoms. @hpc-setup "Atsitiktinė" įvardina pradinę sąlygą, kurioje atsitiktinai išdėstytos idealios dalelės, o "Perlino" įvardina Perlino triukšmu grįstą pradinę sąlygą. Abu šiuos rinkinius sudaro pradinių sąlygų egzemplioriai, kurie arčiausiai pirmosios, trečiosios kvartilių arba medianos pagal reakcijos trukmę, kaip pavaizduota @end-time-quartile-examples.
+
+Kiekvienai pradinės sąlygos egzemplioriui yra skiriamas vienas SLURM darbas (_angl. SLURM job_), tai yra superkompiuterio abstrakcija skirta paleisti nepriklausomus skaičiavimus, šiuo atveju visų 7 pradinių sąlygų egzempliorių bandymai vyksta nepriklausomai.
+
+Kiekvienai pradinei sąlygai įgyvendinama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizinių parametrų rinkiniais -- difuzijos $D_i$ ir reakcijos $k_i$ konstantomis. Šiam tikslui naudojame Optuna karasą, kuris leidžia apibrėžti nuostolio funkciją $cal(L)$ (naudosime funkciją apibrėžtą @cost-function[lygtyje]) su kuria yra atliekama Beizo paieška (_angl. Bayesian search_)
