@@ -250,7 +250,7 @@ Nepriklausomai nuo modeliuojamos pradinės sąlygos tipo ar egzemplioriaus, skir
 
 @best-params matome, kad visi reakcijos koeficientų trejetai, išskyrus vieną, pasižymi panašia savybe #box($k_2 > k_1 > k_3$). Vienintelis egzempliorius, kuris šia savybe nepasižymi yra atsitktinių dalelių $Q_1$ egzempliorius. Šiam egzemplioriui buvo rastos neįprastos reakcijos parametrų reikšmės. Parametras $k_1$ įgavo ypač didelę reikšmę -- dviem eilėm didesnę negu kitų egzempliorių, kurie yra tos pačios pradinės sąlygos tipo. Parametras $k_2$ taip pat keletą kartų didesnis nei kitų egzempliorių. Svarbu pastebėti, kad $Q_1$ egzemplioriui rasti difuzijos parametrai taip yra ypatingi -- neiprastai maži lyginant su kitaip egzemplioiriais. Tai rodo, kad jie kompensuoja vietas kitą ir tokiu būdu išlaiko tokius pačius masės dalių procentus po 6 valandų reakcijos.
 
-Faktas, kad paieškos metu radome skirtingus rinkinius, kurie savaip atkartoja eksperimentinius duomenis (lėta reackija ir greita difuzija arba greita reakcija ir lėta difuzija) sugestijuoja, kad turimi eksperimentiniai duomenys nepakankamai suvaržo ieškomus parametrus. Prie šio teiginio prisideda ir faktas, kad rastos difuzijos parametrų reikšmės svyruoja nuo $-7$ iki $0$ eilės -- eksperimentiniai duomenys nesuteikia jokių apribojimui medžiagų difuzijai nustatyti.
+Faktas, kad paieškos metu radome skirtingus rinkinius, kurie savaip atkartoja eksperimentinius duomenis (lėta reackija ir greita difuzija arba greita reakcija ir lėta difuzija) sugestijuoja, kad turimi eksperimentiniai duomenys nepakankamai suvaržo ieškomus parametrus. Prie šio teiginio prisideda ir faktas, kad rastos difuzijos parametrų reikšmės svyruoja nuo $-7$ iki $0$ eilės -- eksperimentiniai duomenys niekaip neapriboja medžiagų difuzijos greičių.
 
 // // Nors ir egzempliorių kainos funkcijos paviršiai skiriasi, jie yra pakankamai panašūs -- dėl to dalis rastų parametrų rinkių sutampa su nedidele paklaida, tačiau
 
@@ -310,4 +310,4 @@ Faktas, kad paieškos metu radome skirtingus rinkinius, kurie savaip atkartoja e
   caption: [Rastų parametrų rinkiniai.],
 ) <best-params-table>
 
-Lentelė @best-params-table[] vaizduoja apytiksles rastų parametrų rinkinių reikšmes visiems septyniems nagrinėtams egzemplioriams: ideali pradinė sąlyga (vienas egzempliorius), atsitiktinai išsidėsčiusios idealios dalelės ("atsitiktinė", trys egzemplioriai: $Q_1$, mediana ir $Q_3$) ir Perlino triuškmu grįsta pradinė sąlyga ("Perlino", analogiški trys egzemplioriai).
+@best-params-table[lentelėje] pateiktos apytikslės rastų parametrų rinkinių reikšmės visiems septyniems nagrinėtams egzemplioriams: ideali pradinė sąlyga (vienas egzempliorius), atsitiktinai išsidėsčiusios idealios dalelės ("atsitiktinė", trys egzemplioriai: $Q_1$, mediana ir $Q_3$) ir Perlino triuškmu grįsta pradinė sąlyga ("Perlino", analogiški trys egzemplioriai).

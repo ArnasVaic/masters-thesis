@@ -4,20 +4,20 @@
 
 #heading(numbering: none, "Rezultatai", level: 2)
 
-#todo[
-  *Rewrite the results*: what was done and found, not what was programmed. They need not match the tasks one to one. Material for about 5 items:
-  - Model: 2D reaction--diffusion model of the full three-reaction scheme with YAM and YAP, which the earlier models leave out.
-  - Numerical solution (ADI) checked: total mass stays constant over $10^5$ steps, the simplified model reproduces the known behaviour. The C++ solver, the architecture and the Python bindings (items 3--5) fit in one clause here.
-  - Three ways to build larger initial conditions (ideal, random particles, Perlin noise); reaction duration studied with $10^3$ runs per size for the two random ones.
-  - Parameter search: 7 initial conditions, 1500 trials each, about 727 CPU hours; one parameter set for each.
-  - Agreement with the experiment: within 2.6 p.p. (2.5 in the last item below is from the old search); the error floor of the 5:3 mixture explains most of it.
-]
+// #todo[
+//   *Rewrite the results*: what was done and found, not what was programmed. They need not match the tasks one to one. Material for about 5 items:
+//   - Model: 2D reaction--diffusion model of the full three-reaction scheme with YAM and YAP, which the earlier models leave out.
+//   - Numerical solution (ADI) checked: total mass stays constant over $10^5$ steps, the simplified model reproduces the known behaviour. The C++ solver, the architecture and the Python bindings (items 3--5) fit in one clause here.
+//   - Three ways to build larger initial conditions (ideal, random particles, Perlin noise); reaction duration studied with $10^3$ runs per size for the two random ones.
+//   - Parameter search: 7 initial conditions, 1500 trials each, about 727 CPU hours; one parameter set for each.
+//   - Agreement with the experiment: within 2.6 p.p. (2.5 in the last item below is from the old search); the error floor of the 5:3 mixture explains most of it.
+// ]
 
 Šiame darbe buvo įgyvendinti šie uždaviniai:
 
-+ Sukonstruotas matematinis YAG sintezės modelis remiantis pilnomis cheminėmis reakcijomis
++ Sukonstruotas matematinis YAG sintezės modelis į kurį įeina ir YAP bei YAM tarpinių produktų modeliavimas
 
-+ Remiantis matematiniu modeliu, sudarytas skaitinis modelis
++ Remiantis matematiniu modeliu, sudarytas skaitinis modelis pagal ADI schemą
 
 + Sudaryta modulinė kompiuterinio modelio architektūra, leidžianti pasirinkti laiko žingsnio, sprendinio saugojimo, reakcijos stabdymo ir kitus komponentus
 
@@ -25,9 +25,9 @@
 
 + Sukurtos kompiuterinio modelio sąsajos Python kalbai
 
-+ Verifikuoti skaitinio modelio rezultatai. Vienas svarbiausių verifikavimo rezultatų -- YAG sintezės modelis tenkina masės tvermės dėsnį
++ Verifikuoti skaitinio modelio rezultatai. Vienas svarbiausių verifikavimo rezultatų -- YAG sintezės modelis tenkina masės tvermės dėsnį. Taip pat, naudojantis architektūroje numatyta galimybe keisti naudojama stoichiometrinę matricą, atkartoti paprastesnio cheminio modelio rezultatai.
 
-+ Sudarytos padidintų pradinių sąlygų konstrukcijos ir ištirtos jų savybės
++ Sudarytos padidintų pradinių sąlygų konstrukcijos: ideali, atsitiktinai išsidėsčiusių idealių dalelių ir Perlino triukšmu grįsta pradinė sąlyga. Ištirtas šių konstrukcijų elgesys modeliuojant įvairaus dydžio erdves.
 
 + Naudojant VU MIF HPC infrastruktūrą buvo rasti modelio parametrų rinkiniai skirtingiems padidintų pradinių sąlygų konstrukcijų egzemplioriams, su kuriais modelio apskaičiuotos masės dalys atitinka eksperimentinius duomenis (skiriasi iki 2.5 procentinio punkto)
 
