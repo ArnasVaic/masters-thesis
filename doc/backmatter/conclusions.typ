@@ -39,11 +39,11 @@
 
 // - Perlino triukšmu grįstos pradinės sąlygos modeliavimas atskleidė keletą naudingų savybių -- ši pradinė sąlyga yra paranki modeliuojant didesnes erdves, kai viena iš dažniausiai kylančių praktinių problemų yra sprendimo greitis.
 
++ Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės tarpkvartilinis intervalas greitai traukiasi (kai $n=16$, Perlino sąlygos -- 2 s, o atsitiktinai išdėstytų idealių dalelių -- #box[$approx 95$ s]), todėl statistiškai patikimiems rezultatams gauti pakanka mažiau bandymų nei su pradinėmis sąlygomis, kurios šia savybe nepasižymi. Verta paminėti, kad atsitiktinai išdėstytų dalelių atveju intervalas irgi traukiasi, tačiau daug lėčiau.
+
 + Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės mediana, artėdama prie ribinės reikšmės, nežymiai sumažėja. Tai padeda sumažinti greitį, kuriuo auga skaičiavimų trukmė modeliuojant vis didesnes erdves.
 
 // Modeliuojant pradines sąlygas, kurių reakcijos trukmės mediana auga (pavyzdžiui, atsitiktinis idealių dalelių išdėstymas) sprendimo trukmė ilgėja.
-
-+ Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės tarpkvartilinis intervalas greitai traukiasi (kai $n=16$, Perlino sąlygos -- 2 s, o atsitiktinai išdėstytų idealių dalelių -- #box[$approx 95$ s]), todėl statistiškai patikimiems rezultatams gauti pakanka mažiau bandymų nei su pradinėmis sąlygomis, kurios šia savybe nepasižymi. Verta paminėti, kad atsitiktinai išdėstytų dalelių atveju intervalas irgi traukiasi, tačiau daug lėčiau.
 
 + Sukurtas modelis ir rasti parametrų rinkiniai atkartoja eksperimento (prie $1400 degree$C temperatūros) metu pastebimą medžiagų masės dalių pasiskirstymą, tačiau skirtumai išlieka pastebimi: modelio apskaičiuotos medžiagų masės dalys nuo tikrųjų reikšmių gali skirtis iki 2.5 procentinio punkto (absoliuti paklaida).
 
