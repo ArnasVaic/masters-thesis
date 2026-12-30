@@ -4,7 +4,7 @@ Itrio aliuminio granatas (YAG) yra sintetinis kristalas, kuris pasižymi pageida
 
 YAG kristalai turi daugybę taikymų, todėl šios medžiagos sintezės būdai yra plačiai tiriami. Keletas iš žinomų sintezės būdų yra nusodinimas (angl. _#box[co-precipitation]_) @wang2000synthesis, beslėgis sukepinimas (angl. _pressureless sintering_) @ikesue2022synthesis, zolių-gelių metodas (angl. _#box[sol-gel]_) @singlard2018sol, tačiau šiame tyrime bus nagrinėjama kietafazė (angl. _#box[solid-state]_) sintezės reakcija, kuri išsiskiria paprastu praktiniu įgyvendinimu -- itrio ir aliuminio oksidų mišinys yra kaitinamas aukštoje temperatūroje, kurioje pradeda formuotis YAG kristalai.
 
-Atlikti šią reakciją laboratorijoje reikia daug laiko ir energijos, tačiau kompiuterinis šios reakcijos modelis gali padėti greitai ir pigiai nustatyti optimalų reakcijos vykdymo laiką, temperatūrą ir pamatyti mikroskopinius procesus, kurių tiesiogiai matyti negalime dėl fizinių sąlygų, reikalingų reakcijai vykdyti.
+Šiai reakcijai laboratorijoje atlikti reikia daug laiko ir energijos, tačiau kompiuterinis šios reakcijos modelis gali padėti greitai ir pigiai nustatyti optimalų reakcijos vykdymo laiką, temperatūrą ir pamatyti mikroskopinius procesus, kurių tiesiogiai matyti negalime dėl fizinių sąlygų, reikalingų reakcijai vykdyti.
 
 Šios reakcijos modelį sudaro fizikiniai parametrai, nusakantys medžiagų difuzijos bei reagavimo greičius. Šių parametrų pasirinkimas lemia modelio rezultatų atitiktį eksperimento rezultatams. Šiam tikslui pasiekti bus naudojami eksperimentiniu būdu gauti reakcijos duomenys, kuriuos paruošė Vilniaus universiteto Chemijos ir geomokslų fakulteto mokslininkai.
 

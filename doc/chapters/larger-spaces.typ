@@ -7,7 +7,7 @@ Vienas iš šio tyrimo uždavinių yra surasti fizikinių modelio parametrų rei
 
 == Ideali pradinė sąlyga
 
-Šis pavadinimas apibūdina tą pačią pradinę sąlygą, kurią demonstravome iki šiol neapsiribojant mažu plotu. Pradinės sąlygos sukonstruotos tokiu būdu, kaip pavaizduota @larger-initial-condition, turi privalumą -- jos yra deterministinės ir, kaip pastebi straipsnių autoriai @ivanauskasComputationalModellingYAG2009, jos yra periodinės, todėl ir užtenka modeliuoti mažiausiąją sritį, kur $n=1$. Šis privalumas yra aktualus tik tada, jei bandome sutaupyti skaičiavimo resursų, tačiau analitine prasme deterministinė pradinė sąlyga nėra ypač įdomi.
+Šis pavadinimas apibūdina tą pačią pradinę sąlygą, kurią demonstravome iki šiol, neapsiribodami mažu plotu. Pradinės sąlygos sukonstruotos tokiu būdu, kaip pavaizduota @larger-initial-condition, turi privalumą -- jos yra deterministinės ir, kaip pastebi straipsnių autoriai @ivanauskasComputationalModellingYAG2009, jos yra periodinės, todėl ir užtenka modeliuoti mažiausiąją sritį, kur $n=1$. Šis privalumas yra aktualus tik tada, jei bandome sutaupyti skaičiavimo resursų, tačiau analitine prasme deterministinė pradinė sąlyga nėra ypač įdomi.
 
 // Width and height arrows of length um and the n label around a square panel
 #let ic-labels(side, um, n) = {
@@ -152,7 +152,7 @@ Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos tr
 
 #figure(
   image("../assets/diagrams/random-squares-duration-points.png"),
-  caption: [Stačiakampinė diagrama pavaizduoti reakcijos trukmės priklausomybėms nuo modeliuojamos erdvės dydžio, kai modeliuojamas atsitiktinis idealių dalelių išdėstymas. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Visiems bandymams naudoti fizikiniai modelio parametrai: $D_i = 10^(-2) mu"m"^2\/"s"$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu"m"^3\/("mol" dot "s")$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu"m"^3$.]
+  caption: [Stačiakampinė diagrama, vaizduojanti reakcijos trukmės priklausomybę nuo modeliuojamos erdvės dydžio, kai modeliuojamas atsitiktinis idealių dalelių išdėstymas. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Visiems bandymams naudoti fizikiniai modelio parametrai: $D_i = 10^(-2) mu"m"^2\/"s"$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu"m"^3\/("mol" dot "s")$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu"m"^3$.]
 ) <random-squares-duration-points>
 
 @random-squares-duration-points matome, kad idealią pradinę sąlygą su kiekvienu erdvės dydžiu atsitiktinai sutikti darosi vis sunkiau, todėl matome, kad tarpkvartilinis intervalas slenka į dešinę. Tačiau galime pastebėti ir keletą įdomių reiškinių.
@@ -172,7 +172,7 @@ Pavieniai taškai rodo, kad nors ir retai, tačiau nepalankūs egzemplioriai su 
 
 @random-squares-duration-histograms matome tuos pačius duomenis kitu pavidalu. Histogramų vaizdavimas atskleidžia papildomų įdomių detalių. $n=4$ diagramoje matome gana chaotišką pasiskirstymą ir vangiai mažėjančią struktūrą. Didinant erdvės dydį ši problema nyksta -- tolesnės histogramos pasižymi plonėjančiomis uodegomis, net jei ir jų ilgis didėja. Didesnių erdvės dydžių ($n = 12; 16$) histogramos yra gana raiškios ir primena gama skirstinius.
 
-Naudodami histogramos vizualizavimo būdą atvejais galime prarasti svarbių detalių. Taip yra todėl, kad stačiakampių išdėstymas labai priklauso nuo pasirinkto intervalų skaičiaus. Taip pat bandome pavaizduoti pasiskirstymo funkciją, glotnų objektą, su vizualizavimo būdu, kuris naudoja stačiakampius. Kai kuriais atvejais tai reikšmės neturi, pavyzdžiui, vizualizuojant pasiskirstymus, kai $n=12$ arba 16, tačiau $n=4$ atveju prarandame daug svarbių detalių. Todėl šiuo atveju pasinaudosime alternatyviu vizualizavimo būdu.
+Naudodami histogramos vizualizavimo būdą kai kuriais atvejais galime prarasti svarbių detalių. Taip yra todėl, kad stačiakampių išdėstymas labai priklauso nuo pasirinkto intervalų skaičiaus. Taip pat bandome pavaizduoti pasiskirstymo funkciją, glotnų objektą, vizualizavimo būdu, kuris naudoja stačiakampius. Kai kuriais atvejais tai reikšmės neturi, pavyzdžiui, vizualizuojant pasiskirstymus, kai $n=12$ arba 16, tačiau $n=4$ atveju prarandame daug svarbių detalių. Todėl šiuo atveju pasinaudosime alternatyviu vizualizavimo būdu.
 
 
 #figure(
@@ -288,7 +288,7 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
 
 == Perlino triukšmu grįsta pradinė sąlyga
 
-Šią pradinę sąlygą pateikiame kaip alternatyvą atsitiktinai išsidėsčiusioms idealioms dalelėms, kuri pasižymi keliomis skirtingomis savybėmis. Šios pradinės sąlygos pagrindas yra Perlino triukšmas -- tolydus pseudoatsitiktinis triukšmas, kuriam sukonstruoti yra apibrėžtas tikslus algoritmas. Ši pradinė sąlyga turi daug daugiau variantų negu prieš tai siūlytas atsitiktinis išsidėstymas su idealiomis dalelėmis, todėl ir reakcijos trukmė gauta naudojant šią pradinę sąlygą yra tolydus pseudoatsitiktinis dydis. 
+Šią pradinę sąlygą pateikiame kaip alternatyvą atsitiktinai išsidėsčiusioms idealioms dalelėms, kuri pasižymi keliomis skirtingomis savybėmis. Šios pradinės sąlygos pagrindas yra Perlino triukšmas -- tolydus pseudoatsitiktinis triukšmas, kuriam sukonstruoti yra apibrėžtas tikslus algoritmas. Ši pradinė sąlyga turi daug daugiau variantų negu prieš tai siūlytas atsitiktinis išsidėstymas su idealiomis dalelėmis, todėl ir reakcijos trukmė, gauta naudojant šią pradinę sąlygą, yra tolydus pseudoatsitiktinis dydis. 
 
 #figure(
   image("../assets/diagrams/perlin-construction.png", width: 100%),
@@ -331,7 +331,7 @@ $
   ],
 ) <perlin-parameter-grid>
 
-@perlin-parameter-grid pavaizduota, kaip šio tipo pradinė sąlyga gali kisti priklausomai nuo gardelės dydžio, nei slenksčio reikšmės pasirinkimo. Eksperimentuose gardelės dydį galime pasirinkti priklausomai nuo to, kokio dydžio sritį norime modeliuoti, tačiau slenkstinę reikšmę galime rinktis bet kokią, todėl reikia nustatyti, kaip tai darysime. Nagrinėdami matematinį modelį kartu apibrėžėme stoichiometrinę pradinę sąlygą -- reagentų molių santykis sistemoje turi būti $5 : 3$, norint, kad medžiagos visiškai sureaguotų. Tai galima būtų modeliuoti skirtingais būdais.
+@perlin-parameter-grid pavaizduota, kaip šio tipo pradinė sąlyga gali kisti priklausomai nuo gardelės dydžio ir slenksčio reikšmės pasirinkimo. Eksperimentuose gardelės dydį galime pasirinkti priklausomai nuo to, kokio dydžio sritį norime modeliuoti, tačiau slenkstinę reikšmę galime rinktis bet kokią, todėl reikia nustatyti, kaip tai darysime. Nagrinėdami matematinį modelį kartu apibrėžėme stoichiometrinę pradinę sąlygą -- reagentų molių santykis sistemoje turi būti $5 : 3$, norint, kad medžiagos visiškai sureaguotų. Tai galima būtų modeliuoti skirtingais būdais.
 Galėtume sukonstruoti tokią pradinę sąlygą, kad skirtingų medžiagų molinė koncentracija būtų vienoda, tačiau pagal užimamą plotą pirmos medžiagos būtų atitinkamai daugiau. Tokiu atveju galėtume pasirinkti slenksčio reikšmę $alpha = 5 / (3 + 5)$. Alternatyva yra naudoti skirtingas koncentracijų reikšmes suteikiant joms tokį pat plotą. Šį metodą taikome modeliuodami kitas pradines sąlygas. Kadangi norime gebėti palyginti sprendinius, gautus naudojant skirtingas pradines sąlygas, šį metodą taikysime ir su šia pradine sąlyga, taigi naudosime $alpha = 0.5$.
 
 === Reakcijos trukmės pasiskirstymas
@@ -351,9 +351,9 @@ Vienas iš pirmųjų dalykų, kurie išsiskiria @perlin-duration-boxplot, yra ta
 
 Kaip matome @perlin-construction, triukšmo reikšmė taškuose, kurie sutampa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šį pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten, kur Perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilio parametrą $alpha=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad pusė visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas 0 atžvilgiu, todėl pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina, kodėl nepalankios struktūros, kurias matėme @split-squares-initial-condition, negali susidaryti.
 
-@perlin-duration-boxplot taip pat matome, kad reakcijos trukmės mediana mažėja, tačiau, kaip ir kitos pradinės sąlygos atveju, artėja prie nusistovėjusios reikšmės. Nėra akivaizdu, kodėl taip yra ir to šiame tyrime nenagrinėsime, tačiau reikėtų atkreipti dėmesį, kad ši problema liečia ir idealią pradinę sąlygą, kurios atveju reakcijos trukmė mažėja labai nežymiai. 
+@perlin-duration-boxplot taip pat matome, kad reakcijos trukmės mediana mažėja, tačiau, kaip ir kitos pradinės sąlygos atveju, artėja prie nusistovėjusios reikšmės. Nėra akivaizdu, kodėl taip yra, ir to šiame tyrime nenagrinėsime, tačiau reikėtų atkreipti dėmesį, kad ši problema liečia ir idealią pradinę sąlygą, kurios atveju reakcijos trukmė mažėja labai nežymiai. 
 
-Nagrinėjant reakcijos trukmę, kai modeliuojamos skirtingo dydžio erdvės ir stabdant reakciją reagentų masės procentui pasiekus nustatytą slenkstį, nustatėme, kad reakcijos trukmės mediana, artėdama prie ribinės reikšmės, nežymiai sumažėja, tai padeda valdyti eksperimento trukmę. Pradinės sąlygos, kurių reakcijos trukmės mediana didinant erdvės dydį auga (pavyzdžiui, atsitiktinis idealių dalelių išdėstymas), turi dvigubą problemą -- diskretaus laiko žingsnio sprendimo laikas neišvengiamai auga kartu su modeliuojamos erdvės raiška, o kartu ilgėjanti reakcijos trukmė reikalauja atlikti daugiau diskrečių žingsnių. Perlino pradinė sąlyga antrosios problemos išvengia.
+Nagrinėjant reakcijos trukmę, kai modeliuojamos skirtingo dydžio erdvės ir stabdant reakciją reagentų masės procentui pasiekus nustatytą slenkstį, nustatėme, kad reakcijos trukmės mediana, artėdama prie ribinės reikšmės, nežymiai sumažėja. Tai padeda valdyti eksperimento trukmę. Pradinės sąlygos, kurių reakcijos trukmės mediana didinant erdvės dydį auga (pavyzdžiui, atsitiktinis idealių dalelių išdėstymas), turi dvigubą problemą -- diskretaus laiko žingsnio sprendimo laikas neišvengiamai auga kartu su modeliuojamos erdvės raiška, o kartu ilgėjanti reakcijos trukmė reikalauja atlikti daugiau diskrečių žingsnių. Perlino pradinė sąlyga antrosios problemos išvengia.
 
 Apskritai šie pastebėjimai leidžia daryti išvadą, kad eksperimentus su reakcija galime daryti nemodeliuojant tikroviško dydžio erdvių (kurios būtų daug didesnės) ir vis tiek gauti rezultatus, kurie yra pritaikomi tikroms reakcijoms.
 

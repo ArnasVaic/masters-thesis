@@ -30,11 +30,11 @@ $
   cal(L)(bold(p), hat(bold(p))) = 1/5 sum_(i=1)^5 (p_i-hat(p)_i)^2
 $ <cost-function>
 
-Čia $hat(bold(p))$ yra modelio prognozuojamos medžiagų masės dalys. Šiam tikslui pasiekti pasinaudosime VU MIF HPC infrastruktūra, kuria naudodamiesi galėsime leisti daugelį skaičiavimo eksperimentų lygiagrečiai, tokiu būdu sutrumpinant laiką, kurio reikia norint optimizuoti modelio parametrus. Modeliams optimizuoti naudosime Optuna @akiba2019optuna -- tai atviro kodo hiperparametrų optimizavimo karkasas, skirtas Python kalbai. 
+Čia $hat(bold(p))$ yra modelio prognozuojamos medžiagų masės dalys. Šiam tikslui pasiekti pasinaudosime VU MIF HPC infrastruktūra, kuria naudodamiesi galėsime leisti daugelį skaičiavimo eksperimentų lygiagrečiai, tokiu būdu sutrumpindami laiką, kurio reikia norint optimizuoti modelio parametrus. Modeliams optimizuoti naudosime Optuna @akiba2019optuna -- tai atviro kodo hiperparametrų optimizavimo karkasas, skirtas Python kalbai. 
 
-Kai eksperimentas vykdomas prie $1300 degree$C, gaunamas YAG procentas yra gana nedidelis net ir po 24 valandų reakcijos. Modelio santykinė paklaida apskaičiuojant masės dalių procentus bus mažesnė jei parametrų paiešką atliksime su tais duomenimis, kur YAG procentas yra didesnis.
+Kai eksperimentas vykdomas $1300 degree$C temperatūroje, gaunamas YAG procentas yra gana nedidelis net ir po 24 valandų reakcijos. Modelio santykinė paklaida apskaičiuojant masės dalių procentus bus mažesnė, jei parametrų paiešką atliksime su tais duomenimis, kur YAG procentas yra didesnis.
 
-Likę duomenys rodo, kad skirtumas tarp $1400 degree$C ir $1600 degree$C temperatūros yra nežymus, net jei reakcija prie aukštesnės $1600 degree$C temperatūros vyksta 13 valandų ilgiau. Dėl šių priežasčių parametrų paiešką atliksime su reakcijos, vykusios $1400 degree$C temperatūroje, duomenimis.
+Likę duomenys rodo, kad skirtumas tarp $1400 degree$C ir $1600 degree$C temperatūros yra nežymus, net jei reakcija aukštesnėje $1600 degree$C temperatūroje vyksta 13 valandų ilgiau. Dėl šių priežasčių parametrų paiešką atliksime su reakcijos, vykusios $1400 degree$C temperatūroje, duomenimis.
 
 // #todo[
 //   - *Data source in the caption*: Metodinė medžiaga cites it there ("4 lentelė. Judrūs studentai pagal kilmę [1]"). `references.bib` has no entry for the chemists' data yet: add one and end the caption of @experimental-data[lentelės] with it.
@@ -83,7 +83,7 @@ Likę duomenys rodo, kad skirtumas tarp $1400 degree$C ir $1600 degree$C tempera
 #pagebreak(weak: true)
 == Pradinių sąlygų pasirinkimas
 
-Turime tris skirtingus pradinės sąlygos konstrukcijos metodus ir kainos funkciją, kuri nusako, kaip tiksliai modelio rezultatai gauti su duotu parametrų rinkiniu atitinka realius duomenis. Kitas žingsnis būtų atlikti daugybę bandymų su kiekviena konstrukcija ir rasti pakankamai gerą parametrų rinkinį, tačiau susiduriame su problema -- ideali pradinė sąlyga yra deterministinė, todėl jai toks algoritmas tiktų, tačiau kiti du apibrėžti konstrukcijos būdai šios savybės neturi. Tai reiškia, kad, atlikdami bandymus, kiekvieną kartą naudotųme skirtingą parametrų rinkinį ir skirtingą pradinę sąlygą -- tai apsunkintų parametrų paiešką, nes tas pats parametrų rinkinys beveik visada grąžintų skirtingą reakcijos trukmę. Kad tai kompensuotume, su šiomis pradinėmis sąlygomis reikėtų atlikti daug daugiau bandymų.
+Turime tris skirtingus pradinės sąlygos konstrukcijos metodus ir kainos funkciją, kuri nusako, kaip tiksliai modelio rezultatai, gauti su duotu parametrų rinkiniu, atitinka realius duomenis. Kitas žingsnis būtų atlikti daugybę bandymų su kiekviena konstrukcija ir rasti pakankamai gerą parametrų rinkinį, tačiau susiduriame su problema -- ideali pradinė sąlyga yra deterministinė, todėl jai toks algoritmas tiktų, tačiau kiti du apibrėžti konstrukcijos būdai šios savybės neturi. Tai reiškia, kad, atlikdami bandymus, kiekvieną kartą naudotume skirtingą parametrų rinkinį ir skirtingą pradinę sąlygą -- tai apsunkintų parametrų paiešką, nes tas pats parametrų rinkinys beveik visada grąžintų skirtingą reakcijos trukmę. Kad tai kompensuotume, su šiomis pradinėmis sąlygomis reikėtų atlikti daug daugiau bandymų.
 
 Šią problemą spręsime paprastu būdu: @random-squares-duration-histograms bei @perlin-distribution-histogram atlikome daug eksperimentų, kurių metu radome pradinių sąlygų reakcijos trukmės pasiskirstymo aproksimacijas. Kiekvienai pradinei sąlygai pasirinksime 3 konkrečius egzempliorius. Pirmą egzempliorių pasirinksime tokį, kurio reakcijos trukmė yra arčiausiai medianos. Antras ir trečias egzemplioriai bus atitinkamai pasirenkami vietoje medianos taikantis į pirmąjį ir trečiąjį kvartilius. Visiems šiems egzemplioriams parametrų paiešką vykdysime atskirai. Pasirinktus egzempliorius matome @end-time-quartile-examples
 
@@ -126,7 +126,7 @@ Prieš atlikdami parametrų paiešką naudodami HPC, pasiruošiame 7 pradines s�
 
 Kiekvienam pradinės sąlygos egzemplioriui yra skiriamas vienas SLURM darbas (angl. _SLURM job_). Tai yra superkompiuterio abstrakcija, skirta nepriklausomiems skaičiavimams paleisti. Šiuo atveju visų 7 pradinių sąlygų egzempliorių bandymai vyksta nepriklausomai.
 
-Kiekvienai pradinei sąlygai atliekama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizikinių parametrų rinkiniais -- difuzijos $D_1, dots, D_5$ ir reakcijos $k_1, k_2, k_3$ konstantomis, bendrai diagramoje pažymėtomis $bold(theta)$. Iš kiekvieno bandymo rezultatų galime apskaičiuoti masės dalis $hat(bold(p))$, kurias lyginant su tikrosiomis gauname kainos funkcijos $cal(L)$ reikšmes. Bandymai buvo atliekami lygiagrečiai naudojant 32 loginius procesorius. Naudojamos pradinės sąlygos yra $16 times 16$ dalelių dydžio, žinant, kad viena dalelė yra $1 mu m^2$, bendras padidintos erdvės plotas yra $256 mu m^2$, modeliuoti šešių valandų reakciją tokio dydžio erdvėje užtrunka apie 4 minutes tikro laiko.
+Kiekvienai pradinei sąlygai atliekama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizikinių parametrų rinkiniais -- difuzijos $D_1, dots, D_5$ ir reakcijos $k_1, k_2, k_3$ konstantomis, bendrai diagramoje pažymėtomis $bold(theta)$. Iš kiekvieno bandymo rezultatų galime apskaičiuoti masės dalis $hat(bold(p))$, kurias lyginant su tikrosiomis gauname kainos funkcijos $cal(L)$ reikšmes. Bandymai buvo atliekami lygiagrečiai naudojant 32 loginius procesorius. Naudojamos pradinės sąlygos yra $16 times 16$ dalelių dydžio. Žinant, kad viena dalelė yra $1 mu m^2$, bendras padidintos erdvės plotas yra $256 mu m^2$. Modeliuoti šešių valandų reakciją tokio dydžio erdvėje užtrunka apie 4 minutes tikro laiko.
 
 // #todo[
 //   *One trial, now that it is not in @hpc-setup* (the supervisor note breaks off at "vienas bandymas prie", finish it as meant):
@@ -135,7 +135,7 @@ Kiekvienai pradinei sąlygai atliekama 1500 bandymų, kurių metu yra sprendžia
 //   - Solve: 6 h of simulated time, $Delta t = 1$ s, 16 #sym.times 16 particles, 320 #sym.times 320 mesh, about 4 min.
 // ]
 
-Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Optuna @akiba2019optuna karkasą, kuris atlieka Bajeso stiliaus paiešką (angl. _Bayesian style search_) su duota kainos funkcija. Šiuo atveju naudosime funkciją, apibrėžtą @cost-function[lygtyje]. Optuna visų bandymų kainos reikšmes ir papildomus metaduomenis išsaugo artefakte, kuris dar vadiniamas žurnalu. Pagrindinis procesas, kuris orkestruoja visą šį darbą, yra vadinamas Optuna tyrimu.
+Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Optuna @akiba2019optuna karkasą, kuris atlieka Bajeso stiliaus paiešką (angl. _Bayesian style search_) su duota kainos funkcija. Šiuo atveju naudosime funkciją, apibrėžtą @cost-function[lygtyje]. Optuna visų bandymų kainos reikšmes ir papildomus metaduomenis išsaugo artefakte, kuris dar vadinamas žurnalu. Pagrindinis procesas, kuris orkestruoja visą šį darbą, yra vadinamas Optuna tyrimu.
 
 == Pirminiai paieškos rezultatai
 
@@ -177,9 +177,9 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
     Parametrų rinkinių paieškos eiga.],
 ) <search-history>
 
-@search-history matome paieškos vizualizaciją, kur individualūs taškai žymi atliktus bandymus. $x$ ašis vaizduoja bandymo numerį, o $y$ ašis -- to bandymo rezultatų kainos funkcijos reikšmę. Ryškios linijos žymi geriausią iki to bandymo sutiktą kainos funkcijos reikšmę. Atsitiktinių dalelių ir Perlino triukšmo egzemplioriai pavaizduoti tame pačiame grafike, todėl vizualiai taškų (bandymų) skaičius atrodo didenis.
+@search-history matome paieškos vizualizaciją, kur individualūs taškai žymi atliktus bandymus. $x$ ašis vaizduoja bandymo numerį, o $y$ ašis -- to bandymo rezultatų kainos funkcijos reikšmę. Ryškios linijos žymi geriausią iki to bandymo sutiktą kainos funkcijos reikšmę. Atsitiktinių dalelių ir Perlino triukšmo egzemplioriai pavaizduoti tame pačiame grafike, todėl vizualiai taškų (bandymų) skaičius atrodo didesnis.
 
-Paieškos procesas pasižymi pageidaujamomis savybėmis -- pradėjus paiešką geriausia kainos funkcijos reikšmė greitai krenta ir neužtrunka pasiekti reikšmes, kurių eilė yra $<1$. Reikėtų aktreipti dėmesį, kad $y$ ašies reikšmės yra pavaizduotos logaritminėje skalėje, o plokštuma, kurią pasiekia kainos funkcijos reikšmės per pirmus \~500 bandymų jau yra arti nulio. Šis rezultatas atsispindį visų egzempliorių paieškoje ir rodo, kad pasirinkta primityvi strategija atlikti 1500 bandymų šiuo atveju yra pakankama atlikti parametrų paieškai, tačiau efektyvesnės paieškos strategijos galėtų šį skaičių sumažinti.
+Paieškos procesas pasižymi pageidaujamomis savybėmis -- pradėjus paiešką geriausia kainos funkcijos reikšmė greitai krenta ir neužtrunka pasiekti reikšmių, kurių eilė yra $<1$. Reikėtų atkreipti dėmesį, kad $y$ ašies reikšmės yra pavaizduotos logaritminėje skalėje, o plokštuma, kurią pasiekia kainos funkcijos reikšmės per pirmus \~500 bandymų, jau yra arti nulio. Šis rezultatas atsispindi visų egzempliorių paieškoje ir rodo, kad pasirinkta primityvi strategija atlikti 1500 bandymų šiuo atveju yra pakankama parametrų paieškai atlikti, tačiau efektyvesnės paieškos strategijos galėtų šį skaičių sumažinti.
 
 // #todo[
 //   *The paragraph below no longer matches @search-history*:
@@ -205,7 +205,7 @@ Paieškos procesas pasižymi pageidaujamomis savybėmis -- pradėjus paiešką g
 #figure(
   image("../assets/diagrams/parameter-search/mass-parts.png", width: 100%),
   caption: [
-    Masės dalių skirtumai gauti su rastais parametrų rinkiniais
+    Masės dalių skirtumai, gauti su rastais parametrų rinkiniais.
     // Skirtumai tarp tikrųjų masės dalių reikšmių ir tų, kurios buvo apskaičiuotos modeliuojant reakciją su parametrų rinkiniais, kurių kainos funkcijų reikšmės yra mažiausios.
     
     ],
@@ -213,9 +213,9 @@ Paieškos procesas pasižymi pageidaujamomis savybėmis -- pradėjus paiešką g
 
 @mass-parts matome skirtumus tarp kompiuteriniu modeliu gautų ir tikrųjų masės dalių procentų reakcijos pabaigoje. Rezultatai vaizduoja skirtumus visiems septyniems egzemplioriams grupuojant juos pagal pradinės sąlygos tipą. 
 
-Nepriklausomai nuo modeliuojamos pradinės sąlygos tipo ar egzemplioriaus, skirtumas tarp tikrosios ir modeliu gautos aliuminio oksido masės dalies išlieka didžiausias ir siekia apie 2.6 procentinio punkto. YAG masės dalis gauta modeliu blogiausiu atveju skiriasi apie vienu procentiniu punktu.
+Nepriklausomai nuo modeliuojamos pradinės sąlygos tipo ar egzemplioriaus, skirtumas tarp tikrosios ir modeliu gautos aliuminio oksido masės dalies išlieka didžiausias ir siekia apie 2.6 procentinio punkto. YAG masės dalis, gauta modeliu, blogiausiu atveju skiriasi maždaug vienu procentiniu punktu.
 
-Šiame tyrime naudojama kainos funkcija yra lygiavertė visoms medžiagoms, tačiau priklausomai nuo praktinių modelio pritaikymo poreikių, būtų įmanoma sukonstruoti kainos funkciją, kuri, pavyzdžiui, į YAG masės dalies nesutapima reaguotų stipriau nei į kitų medžiagų, tokiu būdu surasti parametrai užtikrintų, kad modelio rezultatuose YAG skirtumas būtų kuo mažesnis.
+Šiame tyrime naudojama kainos funkcija yra lygiavertė visoms medžiagoms, tačiau, priklausomai nuo praktinių modelio pritaikymo poreikių, būtų įmanoma sukonstruoti kainos funkciją, kuri, pavyzdžiui, į YAG masės dalies nesutapima reaguotų stipriau nei į kitų medžiagų. Tokiu būdu surasti parametrai užtikrintų, kad modelio rezultatuose YAG skirtumas būtų kuo mažesnis.
 
 // #todo[
 //   *Does aluminium really have such a large effect?* The #al-ox error is real in the model, but it comes from the 5:3 mixture, not from $D$ or $k$ (`py/results/search_visuals/mass_balance.py`):
@@ -242,15 +242,15 @@ Nepriklausomai nuo modeliuojamos pradinės sąlygos tipo ar egzemplioriaus, skir
 #figure(
   image("../assets/diagrams/parameter-search/best-params.png", width: 100%),
   caption: [
-    Rasti parametrų rinkiniai
+    Rasti parametrų rinkiniai.
   ],
 ) <best-params>
 
-@best-params pavaizduoti rasti parametrų rinkiniai kiekvienam iš nagrinėtų egzempliorių. Pirmoje eilutėje vaizduojami difuzijos koeficientai, o antroje reakcijos. Kadangi atsitiktinių dalelių ir Perlino triukšmu grįstos pradinė sąlygos turi kelis egzempliorius, jie vaizduojami vienoje diagramoje.
+@best-params pavaizduoti rasti parametrų rinkiniai kiekvienam iš nagrinėtų egzempliorių. Pirmoje eilutėje vaizduojami difuzijos koeficientai, o antroje -- reakcijos. Kadangi atsitiktinių dalelių ir Perlino triukšmu grįstos pradinės sąlygos turi kelis egzempliorius, jie vaizduojami vienoje diagramoje.
 
-@best-params matome, kad visi reakcijos koeficientų trejetai, išskyrus vieną, pasižymi panašia savybe #box($k_2 > k_1 > k_3$). Vienintelis egzempliorius, kuris šia savybe nepasižymi yra atsitktinių dalelių $Q_1$ egzempliorius. Šiam egzemplioriui buvo rastos neįprastos reakcijos parametrų reikšmės. Parametras $k_1$ įgavo ypač didelę reikšmę -- dviem eilėm didesnę negu kitų egzempliorių, kurie yra tos pačios pradinės sąlygos tipo. Parametras $k_2$ taip pat keletą kartų didesnis nei kitų egzempliorių. Svarbu pastebėti, kad $Q_1$ egzemplioriui rasti difuzijos parametrai taip yra ypatingi -- neiprastai maži lyginant su kitaip egzemplioiriais. Tai rodo, kad jie kompensuoja vietas kitą ir tokiu būdu išlaiko tokius pačius masės dalių procentus po 6 valandų reakcijos.
+@best-params matome, kad visi reakcijos koeficientų trejetai, išskyrus vieną, pasižymi panašia savybe #box($k_2 > k_1 > k_3$). Vienintelis egzempliorius, kuris šia savybe nepasižymi, yra atsitiktinių dalelių $Q_1$ egzempliorius. Šiam egzemplioriui buvo rastos neįprastos reakcijos parametrų reikšmės. Parametras $k_1$ įgavo ypač didelę reikšmę -- dviem eilėmis didesnę negu kitų egzempliorių, kurie yra tos pačios pradinės sąlygos tipo. Parametras $k_2$ taip pat keletą kartų didesnis nei kitų egzempliorių. Svarbu pastebėti, kad $Q_1$ egzemplioriui rasti difuzijos parametrai taip pat yra ypatingi -- neįprastai maži lyginant su kitais egzemplioriais. Tai rodo, kad jie kompensuoja vienas kitą ir tokiu būdu išlaiko tokius pačius masės dalių procentus po 6 valandų reakcijos.
 
-Faktas, kad paieškos metu radome skirtingus rinkinius, kurie savaip atkartoja eksperimentinius duomenis (lėta reackija ir greita difuzija arba greita reakcija ir lėta difuzija) sugestijuoja, kad turimi eksperimentiniai duomenys nepakankamai suvaržo ieškomus parametrus. Prie šio teiginio prisideda ir faktas, kad rastos difuzijos parametrų reikšmės svyruoja nuo $-7$ iki $0$ eilės -- eksperimentiniai duomenys niekaip neapriboja medžiagų difuzijos greičių.
+Faktas, kad paieškos metu radome skirtingus rinkinius, kurie savaip atkartoja eksperimentinius duomenis (lėta reakcija ir greita difuzija arba greita reakcija ir lėta difuzija), leidžia manyti, kad turimi eksperimentiniai duomenys nepakankamai suvaržo ieškomus parametrus. Prie šio teiginio prisideda ir faktas, kad rastos difuzijos parametrų reikšmės svyruoja nuo $-7$ iki $0$ eilės -- eksperimentiniai duomenys niekaip neapriboja medžiagų difuzijos greičių.
 
 // // Nors ir egzempliorių kainos funkcijos paviršiai skiriasi, jie yra pakankamai panašūs -- dėl to dalis rastų parametrų rinkių sutampa su nedidele paklaida, tačiau
 
@@ -310,4 +310,4 @@ Faktas, kad paieškos metu radome skirtingus rinkinius, kurie savaip atkartoja e
   caption: [Rastų parametrų rinkiniai.],
 ) <best-params-table>
 
-@best-params-table[lentelėje] pateiktos apytikslės rastų parametrų rinkinių reikšmės visiems septyniems nagrinėtams egzemplioriams: ideali pradinė sąlyga (vienas egzempliorius), atsitiktinai išsidėsčiusios idealios dalelės ("atsitiktinė", trys egzemplioriai: $Q_1$, mediana ir $Q_3$) ir Perlino triuškmu grįsta pradinė sąlyga ("Perlino", analogiški trys egzemplioriai).
+@best-params-table[lentelėje] pateiktos apytikslės rastų parametrų rinkinių reikšmės visiems septyniems nagrinėtams egzemplioriams: ideali pradinė sąlyga (vienas egzempliorius), atsitiktinai išsidėsčiusios idealios dalelės ("atsitiktinė", trys egzemplioriai: $Q_1$, mediana ir $Q_3$) ir Perlino triukšmu grįsta pradinė sąlyga ("Perlino", analogiški trys egzemplioriai).
