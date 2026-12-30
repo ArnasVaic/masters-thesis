@@ -29,7 +29,7 @@
 
 + Sudarytos padidintų pradinių sąlygų konstrukcijos: ideali, atsitiktinai išsidėsčiusių idealių dalelių ir Perlino triukšmu grįsta pradinė sąlyga. Ištirtas šių konstrukcijų elgesys modeliuojant įvairaus dydžio erdves.
 
-+ Naudojant VU MIF HPC infrastruktūrą buvo rasti modelio parametrų rinkiniai skirtingiems padidintų pradinių sąlygų konstrukcijų egzemplioriams, su kuriais modelio apskaičiuotos masės dalys atitinka eksperimentinius duomenis (skiriasi iki 2.5 procentinio punkto).
++ Naudojant VU MIF HPC infrastruktūrą buvo rasti modelio parametrų rinkiniai skirtingiems padidintų pradinių sąlygų konstrukcijų egzemplioriams, su kuriais modelio apskaičiuotos masės dalys atitinka eksperimentinius duomenis.
 
 #heading(numbering: none, "Išvados", level: 2)
 

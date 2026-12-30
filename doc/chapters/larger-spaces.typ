@@ -163,7 +163,7 @@ Kita vertus, reakcijos trukmės mediana (vertikali linija arti stačiakampio cen
 
 Stačiakampinė diagrama taip pat atskleidžia sudėtingą priklausomybę tarp modeliuojamos erdvės dydžio ir tarpkvartilinio intervalo dydžio. Šiame pavyzdyje vaizduojame nedidelį skaičių skirtingų erdvės dydžių $n$, tačiau matome, kad nuo $n=4$ iki $n=8$ jis auga, tačiau vėliau pradeda trauktis. Tai byloja, kad kartu didėja ir įmanomų pradinės sąlygos kombinacijų skaičius, o labai prastos pradinės sąlygos pradeda darytis retos ir tarpkvartilinis intervalas pradeda mažėti.
 
-Pavieniai taškai rodo, kad nors ir retai, tačiau nepalankūs egzemplioriai su ypač ilgomis reakcijos trukmėmis yra vis dar sutinkami. Kaip jau aptarėme, šie egzemplioriai neturi didelės įtakos, nes galiausiai tarpkvartiliniai intervalai traukiasi.
+// Pavieniai taškai rodo, kad nors ir retai, tačiau nepalankūs egzemplioriai su ypač ilgomis reakcijos trukmėmis yra vis dar sutinkami. Kaip jau aptarėme, šie egzemplioriai neturi didelės įtakos, nes galiausiai tarpkvartiliniai intervalai traukiasi.
 
 #figure(
   image("../assets/diagrams/random-squares-duration-histograms.png"),
