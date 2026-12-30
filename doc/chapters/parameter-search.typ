@@ -34,7 +34,7 @@ $ <cost-function>
 
 Kai eksperimentas vykdomas $1300 degree$C temperatūroje, gaunamas YAG procentas yra gana nedidelis net ir po 24 valandų reakcijos. Modelio santykinė paklaida apskaičiuojant masės dalių procentus bus mažesnė, jei parametrų paiešką atliksime su tais duomenimis, kur YAG procentas yra didesnis.
 
-Likę duomenys rodo, kad skirtumas tarp $1400 degree$C ir $1600 degree$C temperatūros yra nežymus, net jei reakcija aukštesnėje $1600 degree$C temperatūroje. Dėl šių priežasčių parametrų paiešką atliksime su reakcijos, vykusios $1400 degree$C temperatūroje, duomenimis.
+Likę duomenys rodo, kad skirtumas tarp $1400 degree$C ir $1600 degree$C temperatūros yra nežymus. Dėl šių priežasčių parametrų paiešką atliksime su reakcijos, vykusios $1400 degree$C temperatūroje, duomenimis.
 
 // #todo[
 //   - *Data source in the caption*: Metodinė medžiaga cites it there ("4 lentelė. Judrūs studentai pagal kilmę [1]"). `references.bib` has no entry for the chemists' data yet: add one and end the caption of @experimental-data[lentelės] with it.
