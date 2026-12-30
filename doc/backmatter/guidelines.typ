@@ -1,6 +1,12 @@
 #heading(numbering: none, "Gairės")
 
-Ateityje šis tyrimas galėtų būti plėtojamas įvairiomis kryptimis, viena iš jų -- tikslesnio matematinio modelio kūrimas. Yra žinoma, kad tarpiniai produktai bei pats YAG yra kristalinės medžiagos, pro kurias reagentų difuzija vyksta daug lėčiau, tačiau šiame tyrime nagrinėjamas modelis į tai neatsižvelgia. 
+Gauti parametrų rinkiniai skirtingoms pradinių sąlygų konstrukcijoms lemia tikslų atitikimą su eksperimento rezultatais, tačiau didelis difuzijos konstantų svyravymas rodo, kad papildomi eksperimentiniai duomenys, kurie apriboja difuzija yra reikalingi norint užtikrinti visų fizinių parametrų tikslumą. Tai yra viena iš krypčių, kuri padėtų pritaikyti dabartinius rezultatus praktiniam modelio panaudojimui.
+
+Turimi eksperimentiniai duomenys apima tik kelias skirtingas temperatūras ir,sprendžiant iš duomenų turinio, kelios iš jų atsiduria tokiame rėžyje, kur skirtinga temperatūra įtakos reakcijai nebeturi. Detalesni duomenys apie masės dalių pasiskirstymus skirtingose temperatūrose galėtų padėti užtikrinti, kad modeliui galioja Arenijaus dėsnis. Šios savybės užtikrinimas padėtų pagrįsti modelio rezultatų fizinę interpretaciją.
+
+Yra žinoma, kad tarpiniai produktai bei pats YAG yra kristalinės medžiagos, pro kurias reagentų difuzija vyksta daug lėčiau, tačiau šiame tyrime nagrinėjamas modelis į tai neatsižvelgia. Nėra žinoma ar šis trūkumas yra esminis, ar sudaro tik vos pastebimą poveikį reakcijos eigai, o tai nustatyti galima būtų turint laiko eilutės duomenis apie reakciją vykstančią tam tikroje temperatūroje. Tokie duomenys leistu bedrai įvertinti ar modelis yra pakankamai sudėtingas ir ar atspindi tikrą reakciją bet kuriuo laiko momentu. Šio klausimo atsakymas suteiktų daugiau perspektyvos apie praktinį modelio panaudojimą.
+
+// Ateityje šis tyrimas galėtų būti plėtojamas įvairiomis kryptimis, viena iš jų -- tikslesnio matematinio modelio kūrimas. Yra žinoma, kad tarpiniai produktai bei pats YAG yra kristalinės medžiagos, pro kurias reagentų difuzija vyksta daug lėčiau, tačiau šiame tyrime nagrinėjamas modelis į tai neatsižvelgia. 
 
 // Taip pat šiame ir susijusiuose tyrimuose nagrinėjama pradinė sąlyga yra stipriai idealizuota, todėl gali riboti modelio tikslumą. Ruošiant eksperimentą reagentų dalelės gali būti skirtingų dydžių ir būti išsidėsčiusios įvairiais būdais. Kai dalelės yra panašaus dydžio, susidaranti struktūra yra tokia pati kaip optimaliai išdėstytų sferų struktūra (_angl. optimal sphere packing_) @kupp2014particle, todėl patobulintas modelis, galėtų modeliuoti tokias pradines sąlygas. 
 

@@ -16,7 +16,7 @@ $
   3#it-ox + 5#al-ox arrow.r.long 2#yag ("YAG")
 $ <simplified-chemical-reaction>
 
-Tačiau yra žinoma, kad sintezės metu vyksta kelios reakcijos, kurių metu formuojasi tarpiniai produktai #yap (YAP) ir #yam (YAM):
+Tačiau yra žinoma, kad sintezės metu vyksta kelios reakcijos @li2009transparent, kurių metu formuojasi tarpiniai produktai #yap (YAP) ir #yam (YAM) @korte2021reaction:
 
 $
   #al-ox + 2#it-ox & arrow.r.long "YAM" #<reaction:1> \
