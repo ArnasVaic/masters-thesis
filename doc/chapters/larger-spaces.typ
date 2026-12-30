@@ -157,7 +157,7 @@ Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos tr
 
 @random-squares-duration-points matome, kad idealią pradinę sąlygą su kiekvienu erdvės dydžiu atsitiktinai sutikti darosi vis sunkiau, todėl matome, kad tarpkvartilinis intervalas slenka į dešinę. Tačiau galime pastebėti ir keletą įdomių reiškinių.
 
-Akivaizdu, kad atsitiktinumas turi didelį poveikį reakcijos trukmei. Net ir didžiausioje modeliuotoje pradinėje sąlygoje ($n=16$) tarpkvartilinis intervalas siekia nuo 123 iki 218 sekundžių. Modeliavimo požiūriu, tai nėra ypač palanki savybė -- norėdami gauti statistiškai patikimų rezultatų, turėtume atlikti daug bandymų.
+Akivaizdu, kad atsitiktinumas turi didelį poveikį reakcijos trukmei. Net ir didžiausioje modeliuotoje pradinėje sąlygoje ($n=16$) tarpkvartilinis intervalas siekia nuo 123 iki 218 sekundžių. Modeliavimo požiūriu tai nėra ypač palanki savybė -- norėdami gauti statistiškai patikimų rezultatų, turėtume atlikti daug bandymų. Verta paminėti, kad pasiskirstymai turi ilgas uodegas net ir tada, kai modeliuojame $n=16$ dydžio erdves, todėl vidurkis galėtų būti iškreiptas. Dėl to lyginimui bei analizei naudosime medianą ir kitų kvartilių reikšmes.
 
 Kita vertus, reakcijos trukmės mediana (vertikali linija arti stačiakampio centro) artėja prie nusistovėjusios reikšmės. Tai rodo, kad didesnio erdvės dydžio pasirinkimas šiai pradinei sąlygai nesuteikia ypatingų savybių, dėl kurių reakcijos trukmės mediana pradėtų reikšmingai keistis. Todėl, norint sumažinti atsitiktinumo poveikį, užtektų pasirinkti pakankamai didelį $n$.
 
