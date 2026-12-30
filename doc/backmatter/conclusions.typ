@@ -37,7 +37,7 @@
 
 + Atsitiktinai išsidėsčiusių idealių dalelių pradinės sąlygos gali būti ypač nepalankios -- reakcijos trukmė gali būti stipriai padidėjusi. Šie atvejai yra reti, tačiau gali iškreipti vidurkį, todėl atliekant analizę verta žiūrėti į medianą.
 
-+ Didinant modeliuojamos erdvės dydį reakcijos trukmės mediana nusistovi -- tai galioja visoms pradinių sąlygų konstrukcijoms. Tai rodo, kad galima modeliuoti mažas fizines erdves norint gauti gero tikslumo rezultatus, susijusius su reakcijos trukme. Bandymų, kuriuos reikėtų atlikti su kiekviena iš nagrinėtų pradinių sąlygų, skaičius išlieka skirtingas.
++ Didinant modeliuojamos erdvės dydį reakcijos trukmės mediana nusistovi -- tai galioja visoms pradinių sąlygų konstrukcijoms. Tai rodo, kad galima modeliuoti mažas fizines erdves norint gauti gero tikslumo rezultatus, susijusius su reakcijos trukme.
 
 // - Perlino triukšmu grįstos pradinės sąlygos modeliavimas atskleidė keletą naudingų savybių -- ši pradinė sąlyga yra paranki modeliuojant didesnes erdves, kai viena iš dažniausiai kylančių praktinių problemų yra sprendimo greitis.
 
@@ -49,7 +49,7 @@
 
 + Sukurtas modelis ir rasti parametrų rinkiniai atkartoja eksperimento ($1400 degree$C temperatūroje) metu pastebimą medžiagų masės dalių pasiskirstymą, tačiau skirtumai išlieka pastebimi: kainos funkcijos reikšmės svyruoja nuo 1.48 iki 2.00, o modelio apskaičiuotos medžiagų masės dalys nuo tikrųjų reikšmių gali skirtis iki 2.6 procentinio punkto (absoliuti paklaida).
 
-+ Nepriklausomai nuo pradinės sąlygos, rasti parametrų rinkiniai atkartoja eksperimentinius rezultatus panašiu tikslumu ($cal(L)$ reikšmės svyruoja nuo $1.48$ iki $2.00$). Tai rodo, kad pradinės sąlygos konstrukcija ir jos struktūra neturi didelio poveikio gebėjimui pasiekti panašų masės dalių skirtumą, todėl gali būti pasirinkta remiantis kitais kriterijais.
+// + Nepriklausomai nuo pradinės sąlygos, rasti parametrų rinkiniai atkartoja eksperimentinius rezultatus panašiu tikslumu ($cal(L)$ reikšmės svyruoja nuo $1.48$ iki $2.00$). Tai rodo, kad pradinės sąlygos konstrukcija ir jos struktūra neturi didelio poveikio gebėjimui pasiekti panašų masės dalių skirtumą, todėl gali būti pasirinkta remiantis kitais kriterijais.
 
 // + Nepriklausomai nuo pradinės sąlygos, rasti reakcijos greičio koeficientai turi panašias reikšmes, kurios ir tarp skirtingų to paties tipo pradinės sąlygos egzempliorių beveik visais atvejais skiriasi nežymiai. Tai rodo, kad eksperimentiniai duomenys, nors ir mažos apimties, suteikia pakankamai informacijos reakcijos greičiui nustatyti.
 
