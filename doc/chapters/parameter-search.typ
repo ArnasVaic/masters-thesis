@@ -137,7 +137,7 @@ Kiekvienai pradinei sąlygai atliekama 1500 bandymų, kurių metu yra sprendžia
 
 Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Optuna @akiba2019optuna karkasą, kuris atlieka Bajeso stiliaus paiešką (angl. _Bayesian style search_) su duota kainos funkcija. Šiuo atveju naudosime funkciją, apibrėžtą @cost-function[lygtyje]. Optuna visų bandymų kainos reikšmes ir papildomus metaduomenis išsaugo artefakte, kuris dar vadinamas žurnalu. Pagrindinis procesas, kuris orkestruoja visą šį darbą, yra vadinamas Optuna tyrimu.
 
-== Pirminiai paieškos rezultatai
+== Paieškos rezultatai
 
 #figure(
   table(

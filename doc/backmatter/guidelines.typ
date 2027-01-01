@@ -1,5 +1,3 @@
-#import "../config/todo.typ": todo
-
 #heading(numbering: none, "Gairės")
 
 Gauti parametrų rinkiniai skirtingoms pradinių sąlygų konstrukcijoms lemia gerą modelio rezultatų atitiktį eksperimento duomenims, tačiau didelis difuzijos konstantų svyravimas rodo, kad papildomi eksperimentiniai duomenys, kurie apriboja difuziją (pavyzdžiui, medžiagų masės dalys keliais laiko momentais), yra reikalingi norint vienareikšmiškai nustatyti visus fizikinius parametrus. Tai yra viena iš krypčių, kuri padėtų dabartinius rezultatus pritaikyti praktikoje.
