@@ -28,6 +28,17 @@
         return link(el.location(), [#number #supplement])
       }
 
+      // Equations: "9 lygt." instead of the default "Lygt. 9". References to
+      // single lines (@reaction:1) are built by equate and never get here
+      if el != none and el.func() == math.equation and el.numbering != none {
+        let number = numbering("1.1", ..counter(math.equation).at(el.location()))
+        let supplement = it.supplement
+        if supplement == auto or type(supplement) == function { supplement = [lygt.] }
+        // Empty supplement, @eq[], gives just the number
+        if supplement in ([], "", none) { return link(el.location(), number) }
+        return link(el.location(), [#number #supplement])
+      }
+
       if el == none or el.func() != figure { return it }
 
       // An explicit supplement, e.g. @tab[lentelėje], wins. Otherwise

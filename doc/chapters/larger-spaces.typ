@@ -74,7 +74,7 @@ Svarbu pastebėti, kad didinant erdvės dydį atstumas nuo bet kurios dalelės c
   caption: [Kompiuterinio modelio rezultatas, kai modeliuojama ideali pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs.] 
 ) <ideal-reaction-frames>
 
-@ideal-reaction-frames pirmoje eilutėje matome produktus, kurie tik pradeda formuotis. Svarbu pastebėti, kad reakcijos mechaniką, kurią aptarėme @non-symmetry-example, galima pastebėti ir šiame pavyzdyje. YAM ir YAG pradeda formuotis su tam tikrais trūkumais --
+@ideal-reaction-frames antroje eilutėje matome produktus, kurie tik pradeda formuotis. Svarbu pastebėti, kad reakcijos mechaniką, kurią aptarėme @non-symmetry-example, galima pastebėti ir šiame pavyzdyje. YAM ir YAG pradeda formuotis su tam tikrais trūkumais --
 struktūroje nėra tiesių vertikalių linijų, einančių per visą modeliuojamą erdvę, kaip YAP atveju. Laikui bėgant šią savybę praranda ir YAP dėl priežasčių, kurias aptarsime toliau.
 
 Išlaikyti vertikalių ir horizontalių medžiagos juostų YAM sintezės atveju neįmanoma dėl YAP sintezės -- YAM formuojasi simetriškai $"Al"_2 "O"_3$ ir $"Y"_2 "O"_3$ sandūroje, tačiau toliau reaguoja tik su $"Al"_2 "O"_3$, todėl atsiranda struktūra, kurią matome $t=2" s"$. Laikui bėgant dėl difuzijos YAM kvadratų viduriai pradeda pildytis -- būtent tų kvadratų viduriai, kur nėra $"Al"_2 "O"_3$. 
@@ -177,7 +177,7 @@ Naudodami histogramos vizualizavimo būdą kai kuriais atvejais galime prarasti 
 
 #figure(
   image("../assets/diagrams/random-squares-n4-kde.png"),
-  caption: [Pasiskirstymo funkcijos aproksimacija, gauta naudojant branduolinio tankio įvertinio metodą (angl. _kernel density estimate, KDE_). Įvertinys apskaičiuotas reakcijos trukmėms, kai #box($n=4$). Pavaizduoti keli galimi glodinimo parametrai -- $h=14$ s (gautas taikant Skoto taisyklę).]
+  caption: [Pasiskirstymo funkcijos aproksimacija, gauta naudojant branduolinio tankio įvertinio metodą (angl. _kernel density estimate, KDE_). Įvertinys apskaičiuotas reakcijos trukmėms, kai #box($n=4$). Pavaizduoti keli galimi glodinimo parametrai -- $h=14$ s (gautas taikant Skoto taisyklę) ir $h=4.6 "s"$.]
 ) <random-squares-n4-kde>
 
 
@@ -280,7 +280,7 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
   caption: [Kompiuterinio modelio rezultatas, kai modeliuojamos atsitiktinai išsidėsčiusios idealios dalelės. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs.] 
 ) <random-squares-reaction-frames>
 
-@random-squares-reaction-frames laiko momentu $t=0$ matome atsitiktinai išsidėsčiusias daleles. Svarbu pastebėti, kad skirtingų medžiagų dalelės pradiniu laiko momentu nepersidengia. Laikui bėgant susidarančias struktūras analizuoti nėra taip lengva, kaip @ideal-reaction-frames atveju, tačiau galime pastebėti panašių savybių -- YAM pradeda formuotis kaip tik ten, kur susiduria pradiniai reagentai. Tai gerai matyti laiko momentu $t= 7" s"$. Dėl YAP sintezės YAM nesugeba pasiekti $"Al"_2 "O"_3$ šaltinių gilumų, todėl difuzija vyksta tik į tas vietas, kur yra $"Y"_2 "O"_3$ ir galiausiai YAM struktūra tampa labai panaši į $"Y"_2 "O"_3$. Tai matyti laiko momentu $t = 27" s"$. YAP medžiagos sintezės eiga labai panaši, todėl rezultatas galutiniu laiko momentu $t=137" s"$ taip pat panašus į YAM. YAG išsiskiria tuo, kad nebereaguoja, todėl reakcijos metu susidariusios juostos simetriškai difunduoja ir į abi juostos puses.
+@random-squares-reaction-frames laiko momentu $t=0$ matome atsitiktinai išsidėsčiusias daleles. Svarbu pastebėti, kad skirtingų medžiagų dalelės pradiniu laiko momentu nepersidengia. Laikui bėgant susidarančias struktūras analizuoti nėra taip lengva, kaip @ideal-reaction-frames atveju, tačiau galime pastebėti panašių savybių -- YAM pradeda formuotis kaip tik ten, kur susiduria pradiniai reagentai. Tai gerai matyti laiko momentu $t= 7" s"$. Dėl YAP sintezės YAM nesugeba pasiekti $"Al"_2 "O"_3$ šaltinių gilumų, todėl difuzija vyksta tik į tas vietas, kur yra $"Y"_2 "O"_3$, ir galiausiai YAM struktūra tampa labai panaši į $"Y"_2 "O"_3$. Tai matyti laiko momentu $t = 27" s"$. YAP medžiagos sintezės eiga labai panaši, todėl rezultatas galutiniu laiko momentu $t=137" s"$ taip pat panašus į YAM. YAG išsiskiria tuo, kad nebereaguoja, todėl reakcijos metu susidariusios juostos simetriškai difunduoja ir į abi juostos puses.
 
 
 
@@ -306,7 +306,7 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
   ]
 ) <perlin-cell>
 
-Vizualizacija (b) iš @perlin-construction yra sukurta kiekvienam taškui smulkesnėje gardelėje priskyrus triukšmo reikšmę. Triukšmo reikšmė konkrečiam taškui $p = (x, y)$ yra apskaičiuojama taip, kaip pavaizduota @perlin-cell Randame keturis artimiausius kvadrato taškus gardelėje, pavyzdyje jie suindeksuoti $(0, 0), (0, 1), (1, 0), (1, 1)$. Apskaičiuosime poslinkio vektorius $bold(d)_"ij"$ -- kiekvieno iš kvadrato kampų poslinkį iki taško $p$. Žingsnyje (a), @perlin-construction pavaizduoti pseudoatsitiktiniai vektoriai yra pažymėti $bold(v)_"ij"$. Kiekviename gardelės kampe turime du vektorius $bold(v)$ ir $bold(d)$, kurių skaliarinė sandauga nulemia kampo reikšmę $bold(g)_"ij"$. Triukšmo reikšmė taške $p$ yra gaunama interpoliuojant tarp reikšmių $bold(g)_"ij"$ pirmiausia $x$ ašimi, o paskui -- $y$ naudojant funkciją $S_2(x)$, kitaip žinomą kaip #raw("smootherstep") funkciją.
+Vizualizacija (b) iš @perlin-construction yra sukurta kiekvienam taškui smulkesnėje gardelėje priskyrus triukšmo reikšmę. Triukšmo reikšmė konkrečiam taškui $p = (x, y)$ yra apskaičiuojama taip, kaip pavaizduota @perlin-cell Randame keturis artimiausius kvadrato taškus gardelėje, pavyzdyje jie suindeksuoti $(0, 0), (0, 1), (1, 0), (1, 1)$. Apskaičiuosime poslinkio vektorius $bold(d)_"ij"$ -- kiekvieno iš kvadrato kampų poslinkį iki taško $p$. Žingsnyje (a), @perlin-construction pavaizduoti pseudoatsitiktiniai vektoriai yra pažymėti $bold(v)_"ij"$. Kiekviename gardelės kampe turime du vektorius $bold(v)$ ir $bold(d)$, kurių skaliarinė sandauga nulemia kampo reikšmę $g_"ij"$. Triukšmo reikšmė taške $p$ yra gaunama interpoliuojant tarp reikšmių $g_"ij"$ pirmiausia $x$ ašimi, o paskui -- $y$ naudojant funkciją $S_2(x)$, kitaip žinomą kaip #raw("smootherstep") funkciją.
 
 $
   S_2(x) = cases(

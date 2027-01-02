@@ -24,20 +24,20 @@ $
    #al-ox + 3"YAP" & arrow.r.long "YAG" #<reaction:3>
 $ <complex-chemical-reaction>
 
-Remiantis masės veikimo dėsniu (angl. _mass action law_) ir cheminėmis reakcijomis @reaction:1 @reaction:2 @reaction:3, galime sudaryti diferencialines lygtis, kurios nusako, kaip molinis medžiagų kiekis kinta su laiku. Molinį medžiagų kiekį laiko momentu $t$ žymėsime taip: $q_1 (#al-ox)$, $q_2 (#it-ox)$, $q_3 ("YAM")$, $q_4 ("YAP")$, $q_5 ("YAG")$, čia $q_i = q_i (t)$. Analogiškai žymėsime medžiagų molinės koncentracijos pasiskirstymą erdvėje $c_i = c_i (bold(x), t)$. Iš @reaction:1 gauname:
+Remiantis masės veikimo dėsniu (angl. _mass action law_) ir cheminėmis reakcijomis @reaction:1[], @reaction:2[] ir @reaction:3[], galime sudaryti diferencialines lygtis, kurios nusako, kaip molinis medžiagų kiekis kinta su laiku. Molinį medžiagų kiekį laiko momentu $t$ žymėsime taip: $q_1 (#al-ox)$, $q_2 (#it-ox)$, $q_3 ("YAM")$, $q_4 ("YAP")$, $q_5 ("YAG")$, čia $q_i = q_i (t)$. Analogiškai žymėsime medžiagų molinės koncentracijos pasiskirstymą erdvėje $c_i = c_i (bold(x), t)$. Iš @reaction:1[] lygt. gauname:
 #let partial-t = var => $ (partial var) / (partial t) $
 $
   #partial-t($q_1$) = -k_1q_1q_2 quad
   #partial-t($q_2$) = -2k_1q_1q_2 quad
   #partial-t($q_3$) = k_1q_1q_2
 $
-Iš @reaction:2:
+Iš @reaction:2[] lygt.:
 $
   #partial-t($q_1$) = - k_2q_1q_3 quad
   #partial-t($q_3$) = - k_2q_1q_3 quad
   #partial-t($q_4$) = 4k_2q_1q_3
 $
-Iš @reaction:3:
+Iš @reaction:3[] lygt.:
 $
   #partial-t($q_1$) = - k_3q_1q_4 quad
   #partial-t($q_4$) = - 3k_3q_1q_4 quad
@@ -159,7 +159,7 @@ Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasCom
   caption: [Kairėje -- oksidų mišinio iliustracija, dalelės pasiskirsčiusios vienodai ir tolygiai. Centre -- idealizuotas mišinio modelis, dalelės yra kvadrato formos ir vienodo dydžio. Dešinėje -- idealizuoto modelio dalis $Omega$ iš vidurinės iliustracijos, kurią modeliuojame. Šviesesnis plotas žymi aliuminio oksido daleles, o tamsesnis -- itrio oksido daleles. Pradinių reagentų molinę koncentraciją pradiniu laiko momentu atitinkamai žymėsime $c^0_1$ (#al-ox) ir $c^0_2$ (#it-ox).],
 ) <initial-condition>
 
-Sukonstruotam matematiniam modeliui taikysime Neumano kraštinę sąlygą, matomą @math-boundary-cond[lygt.], kuri apibrėžia medžiagų nepratekėjimą srities paviršiaus normalių kryptimi. Šios kraštinės vizualizacija pateikta @boundary-condition
+Sukonstruotam matematiniam modeliui taikysime Neumano kraštinę sąlygą, matomą @math-boundary-cond[lygt.], kuri apibrėžia medžiagų nepratekėjimą srities paviršiaus normalių kryptimi. Šios kraštinės sąlygos vizualizacija pateikta @boundary-condition
 
 $
   nabla c_i (bold(x), t) dot harpoon(n) = 0, quad (bold(x), t) in partial Omega times [0, T]

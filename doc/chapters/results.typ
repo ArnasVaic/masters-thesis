@@ -21,7 +21,7 @@ $
   Sigma(t_n) = 1/m_0 sum_(i=1)^5 q_i (t_n) M_i
 $
 
-Čia $q_i$ yra medžiagų molinis kiekis diskrečiu laiko momentu $t_n$, $M_i$ yra medžiagų molinės masės, o $m_0$ pradinių medžiagų masė prieš reakciją. Svarbu atkreipti dėmesį į tai, kad šis dydis laikui bėgant išlieka toks pat. Tai reiškia, kad sprendžiant sistemą skaitiniais metodais, per $10^5$ diskrečių laiko žingsnių neatsirado skaičiavimo paklaidų, dėl kurių bendra sistemos masė galėtų pakisti.
+Čia $q_i$ yra medžiagų molinis kiekis diskrečiu laiko momentu $t_n$, $M_i$ yra medžiagų molinės masės, o $m_0$ -- pradinių medžiagų masė prieš reakciją. Svarbu atkreipti dėmesį į tai, kad šis dydis laikui bėgant išlieka toks pat. Tai reiškia, kad sprendžiant sistemą skaitiniais metodais, per $10^5$ diskrečių laiko žingsnių neatsirado skaičiavimo paklaidų, dėl kurių bendra sistemos masė galėtų pakisti.
 
 #pagebreak(weak: true)
 

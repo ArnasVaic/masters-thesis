@@ -23,7 +23,7 @@ Norint užtikrinti sprendiklio efektyvumą, pagrindinė sprendinį randanti funk
 
 #include "../assets/diagrams/architecture/solver-architecture.typ"
 
-@solver-architecture-diagram yra pavaizduoti pagrindiniai `yag_model` modulio komponentai, kuriais naudojantis galime spręsti YAG sintezės ir panašias sistemas. Pagrindinė funkcija, kurią apibrėžia šis modulis, yra `solve` -- funkcijos įvestys yra pradinė sąlyga, modelio parametrai bei sprendiklio konfigūracija, o rezultatas yra abstrakti sąsaja `IResult`, kuri suteikia prieigą prie sprendinio kadrų gabalais (metodas `batch`). Tai yra naudinga tokiu atveju, jei sprendinio apimtis yra didelė ir visą sprendinį užkrauti į operatyvią atmintį neįmanoma. Kai sprendinys yra nedidelis, jį galima užkrauti visą metodu `all`. Taip pat iš rezultato metaduomenų galime sužinoti apie sprendinio kadrų formą, kokių medžiagų informacija buvo saugoma, kokia tinklelio diskretizacija buvo naudojama ir kokiu veiksmu buvo agreguoti sprendinio duomenys.
+@solver-architecture-diagram yra pavaizduoti pagrindiniai `yag_model` modulio komponentai, kuriais naudojantis galime spręsti YAG sintezės ir panašias sistemas. Pagrindinė funkcija, kurią apibrėžia šis modulis, yra `solve` -- funkcijos įvestys yra pradinė sąlyga, modelio parametrai bei sprendiklio konfigūracija, o rezultatas yra abstrakti sąsaja `IResult`, kuri suteikia prieigą prie sprendinio kadrų gabalais (metodas `batches`). Tai yra naudinga tokiu atveju, jei sprendinio apimtis yra didelė ir visą sprendinį užkrauti į operatyvią atmintį neįmanoma. Kai sprendinys yra nedidelis, jį galima užkrauti visą metodu `all`. Taip pat iš rezultato metaduomenų galime sužinoti apie sprendinio kadrų formą, kokių medžiagų informacija buvo saugoma, kokia tinklelio diskretizacija buvo naudojama ir kokiu veiksmu buvo agreguoti sprendinio duomenys.
 
 === Diskretizacija
 
@@ -44,11 +44,11 @@ Modeliuojame reakcijos-difuzijos sistemą, kurioje reagentų reakcijos greitis y
 
 === Stoichiometrinė matrica
 
-Stoichiometrinę matricą lemia modeliuojama cheminė reakcija. Dažniausiai tai bus ta pati matrica $bold(S)$, kurią jau matėme anksčiau @compact-model-and-related-notation[ lygtyje], nes pagrindinė nagrinėjama sistema yra YAG sintezė.
+Stoichiometrinę matricą lemia modeliuojama cheminė reakcija. Dažniausiai tai bus ta pati matrica $bold(S)$, kurią jau matėme anksčiau @compact-model-and-related-notation[lygtyje], nes pagrindinė nagrinėjama sistema yra YAG sintezė.
 
 === Fiksavimo konfigūracija
 
-@solver-architecture-diagram pavaizduota sprendiklio fiksavimo konfigūracija *`CaptureConfig`* kontroliuoja, kaip, kada ir kur bus saugomi sprendinio kadrai. Pavyzdžiui,
+@solver-architecture-diagram pavaizduota sprendiklio fiksavimo konfigūracija *`CaptureConfig`* kontroliuoja, kaip, kada ir kur bus saugomi sprendinio kadrai. Pavyzdžiui:
 
 - Laukelis `channels` yra bitų vėliavėlė (angl. _bitflag_), kuri leidžia pasirinkti, kurių medžiagų kadrus norėsime saugoti.
 - *`IReducer`* yra kadrų agregavimo sąsaja. Šis komponentas gali transformuoti kadro duomenis prieš juos išsaugant. @reducer-diagram yra pavaizduotos keturios realizacijos iš @solver-architecture-diagram ir ryšys tarp jų.

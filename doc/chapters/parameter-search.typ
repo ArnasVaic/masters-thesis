@@ -24,7 +24,7 @@
   caption: [Eksperimentiniai YAG sintezės duomenys.],
 ) <experimental-data>
 
-@experimental-data[lentelėje] pateikti eksperimentiniai duomenys, kuriuos paruošė Vilniaus universiteto Chemijos ir geomokslų fakulteto mokslininkai, atlikdami YAG sintezės reakciją laboratorijoje -- skirtingų medžiagų procentinės masės dalys $p_i$ praėjus tam tikram laikui nuo reakcijos pradžios, kai reakcija vykdoma skirtingose temperatūrose. Šiais duomenimis vadovaudamiesi bandysime rasti optimalius modelio parametrus, t. y. bandysime rasti tokius modelio parametrus, kurie minimizuoja vidutinės kvadratinės paklaidos (angl. _mean squared error_) kainos funkciją:
+@experimental-data[lentelėje] pateikti eksperimentiniai duomenys, kuriuos paruošė Vilniaus universiteto Chemijos ir geomokslų fakulteto mokslininkai, atlikdami YAG sintezės reakciją laboratorijoje -- skirtingų medžiagų procentinės masės dalys $p_i$ praėjus tam tikram laikui nuo reakcijos pradžios, kai reakcija vykdoma skirtingose temperatūrose. Šiais duomenimis vadovaudamiesi bandysime rasti optimalius modelio parametrus, t. y. tokius modelio parametrus, kurie minimizuoja vidutinės kvadratinės paklaidos (angl. _mean squared error_) kainos funkciją:
 
 $
   cal(L)(bold(p), hat(bold(p))) = 1/5 sum_(i=1)^5 (p_i-hat(p)_i)^2
@@ -35,11 +35,6 @@ $ <cost-function>
 Kai eksperimentas vykdomas $1300 degree$C temperatūroje, gaunamas YAG procentas yra gana nedidelis net ir po 24 valandų reakcijos. Modelio santykinė paklaida apskaičiuojant masės dalių procentus bus mažesnė, jei parametrų paiešką atliksime su tais duomenimis, kur YAG procentas yra didesnis.
 
 Likę duomenys rodo, kad skirtumas tarp $1400 degree$C ir $1600 degree$C temperatūros yra nežymus. Dėl šių priežasčių parametrų paiešką atliksime su reakcijos, vykusios $1400 degree$C temperatūroje, duomenimis.
-
-// #todo[
-//   - *Data source in the caption*: Metodinė medžiaga cites it there ("4 lentelė. Judrūs studentai pagal kilmę [1]"). `references.bib` has no entry for the chemists' data yet: add one and end the caption of @experimental-data[lentelės] with it.
-//   - *The tables and figures of this chapter are now from the 1400 #sym.degree\C search* (2026-12-22, all 7 instances, 1500 trials each). The text around them still describes the old one. Plain numbers to change: 710 #sym.arrow 727 CPU hours; 2.5 #sym.arrow 2.6 p.p. (twice here, also in the results, the conclusions and both summaries). Sentences that no longer hold are in the notes next to them.
-// ]
 
 #let Dunit = $mu m^2 dot h^(-1)$
 #let Kunit = $mu "m"^3 \/ ("mol h")$
@@ -126,7 +121,7 @@ Prieš atlikdami parametrų paiešką naudodami HPC, pasiruošiame 7 pradines s�
 
 Kiekvienam pradinės sąlygos egzemplioriui yra skiriamas vienas SLURM darbas (angl. _SLURM job_). Tai yra superkompiuterio abstrakcija, skirta nepriklausomiems skaičiavimams paleisti. Šiuo atveju visų 7 pradinių sąlygų egzempliorių bandymai vyksta nepriklausomai.
 
-Kiekvienai pradinei sąlygai atliekama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizikinių parametrų rinkiniais -- difuzijos $D_1, dots, D_5$ ir reakcijos $k_1, k_2, k_3$ konstantomis, bendrai diagramoje pažymėtomis $bold(theta)$. Iš kiekvieno bandymo rezultatų galime apskaičiuoti masės dalis $hat(bold(p))$, kurias lyginant su tikrosiomis gauname kainos funkcijos $cal(L)$ reikšmes. Bandymai buvo atliekami lygiagrečiai naudojant 32 loginius procesorius. Naudojamos pradinės sąlygos yra $16 times 16$ dalelių dydžio. Žinant, kad viena dalelė yra $1 mu m^2$, bendras padidintos erdvės plotas yra $256 mu m^2$. Modeliuoti šešių valandų reakciją tokio dydžio erdvėje užtrunka apie 4 minutes tikro laiko.
+Kiekvienai pradinei sąlygai atliekama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizikinių parametrų rinkiniais -- difuzijos $D_1, dots, D_5$ ir reakcijos $k_1, k_2, k_3$ konstantomis, bendrai diagramoje pažymėtomis $bold(theta)$. Iš kiekvieno bandymo rezultatų galime apskaičiuoti masės dalis $hat(bold(p))$, kurias lyginant su tikrosiomis gauname kainos funkcijos $cal(L)$ reikšmes. Bandymai buvo atliekami lygiagrečiai naudojant 32 loginius procesorius. Naudojamos pradinės sąlygos yra $16 times 16$ dalelių dydžio. Žinant, kad viena dalelė yra $1 mu"m"^2$, bendras padidintos erdvės plotas yra $256 mu"m"^2$. Modeliuoti šešių valandų reakciją tokio dydžio erdvėje užtrunka apie 4 minutes tikro laiko.
 
 // #todo[
 //   *One trial, now that it is not in @hpc-setup* (the supervisor note breaks off at "vienas bandymas prie", finish it as meant):
@@ -215,7 +210,7 @@ Paieškos procesas pasižymi pageidaujamomis savybėmis -- pradėjus paiešką g
 
 Nepriklausomai nuo modeliuojamos pradinės sąlygos tipo ar egzemplioriaus, skirtumas tarp tikrosios ir modeliu gautos aliuminio oksido masės dalies išlieka didžiausias ir siekia apie 2.6 procentinio punkto. YAG masės dalis, gauta modeliu, blogiausiu atveju skiriasi maždaug vienu procentiniu punktu.
 
-Šiame tyrime naudojama kainos funkcija yra lygiavertė visoms medžiagoms, tačiau, priklausomai nuo praktinių modelio pritaikymo poreikių, būtų įmanoma sukonstruoti kainos funkciją, kuri, pavyzdžiui, į YAG masės dalies nesutapima reaguotų stipriau nei į kitų medžiagų. Tokiu būdu surasti parametrai užtikrintų, kad modelio rezultatuose YAG skirtumas būtų kuo mažesnis.
+Šiame tyrime naudojama kainos funkcija yra lygiavertė visoms medžiagoms, tačiau, priklausomai nuo praktinių modelio pritaikymo poreikių, būtų įmanoma sukonstruoti kainos funkciją, kuri, pavyzdžiui, į YAG masės dalies nesutapimą reaguotų stipriau nei į kitų medžiagų. Tokiu būdu surasti parametrai užtikrintų, kad modelio rezultatuose YAG skirtumas būtų kuo mažesnis.
 
 // #todo[
 //   *Does aluminium really have such a large effect?* The #al-ox error is real in the model, but it comes from the 5:3 mixture, not from $D$ or $k$ (`py/results/search_visuals/mass_balance.py`):

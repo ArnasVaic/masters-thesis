@@ -8,10 +8,10 @@ $
 (bold(c)^*-bold(c)^n)/(1/2 Delta t)=bold(D) dot.o (#diff_part($x$, $*$)+#diff_part($y$, $n$))+bold(S) "diag"(bold(k)) bold(phi)(bold(c^n))
 $ <adi-1st-part>
 
-Lygtyje @adi-1st-part[], $bold(c)^*$ žymi sprendinį tarpiniu laiko momentu tarp $n$ ir $n+1$. Verta atkreipti dėmesį, kad difuzijos komponentė yra išreikštinė $y$ ašimi, tačiau neišreikštinė $x$ ašimi -- tai yra ADI metodo specifika, dėl kurios šis metodas gali būti toks greitas ir tikslus. $delta_x^2$ ir $delta_y^2$ žymi diskrečius difuzijos operatorius, kurie veikia diskrečiajame tinklelyje:
+@adi-1st-part[lygtyje] $bold(c)^*$ žymi sprendinį tarpiniu laiko momentu tarp $n$ ir $n+1$. Verta atkreipti dėmesį, kad difuzijos komponentė yra išreikštinė $y$ ašimi, tačiau neišreikštinė $x$ ašimi -- tai yra ADI metodo specifika, dėl kurios šis metodas gali būti toks greitas ir tikslus. $delta_x^2$ ir $delta_y^2$ žymi diskrečius difuzijos operatorius, kurie veikia diskrečiajame tinklelyje:
 
 $
-  delta_x^2[c_(i j)] = c_(i,j-1)-2c_(i j)+c_(i,j+1), quad delta_y^2[c_(i j)] = c_(i-1,j)-2c_(i j)+c_(i+1,j),
+  delta_x^2[c_(i j)] = c_(i,j-1)-2c_(i j)+c_(i,j+1), quad delta_y^2[c_(i j)] = c_(i-1,j)-2c_(i j)+c_(i+1,j).
 $
 
 Gavę tarpinį sprendinį $bold(c)^*$, galime ieškoti $bold(c)^(n+1)$, kuris šiuo atveju gaunamas išsprendus lygtį:
