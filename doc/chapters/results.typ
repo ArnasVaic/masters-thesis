@@ -53,7 +53,7 @@ Rezultatai, matomi @simplified-frame-example, sutampa su prieš tai pateiktu rea
 == Papildyto modelio rezultatai ir reakcijos dinamika
 
 #figure(
-  image("../assets/diagrams/frame_example_transposed.png"),
+  image("../assets/diagrams/complex_reaction_dynamics_example.png"),
   caption: [Modelio rezultatai, kai naudojama papildyto modelio stoichiometrinė matrica $bold(S)$ iš @compact-model-and-related-notation[lygt.] Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio raiška $W = H = 100$, o $Delta x = Delta y = 1/99$.],
 ) <frame-example>
 
